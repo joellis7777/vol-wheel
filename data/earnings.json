@@ -33,7 +33,7 @@
  },
  "BMNR": {
   "fetched": "2026-12-01",
-  "implied_move": 0.09928986208233337,
+  "implied_move": 0.06663625712185077,
   "next": {
    "date": "2027-01-12",
    "estimated": true,
@@ -107,7 +107,7 @@
  },
  "MRVL": {
   "fetched": "2026-12-01",
-  "implied_move": 0.09464031982715561,
+  "implied_move": 0.09539929721953105,
   "next": {
    "date": "2026-12-01",
    "estimated": true,
