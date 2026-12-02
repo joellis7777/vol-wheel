@@ -393,13 +393,13 @@
      "strike": 252.5
     },
     "LEVEL_PUT": {
-     "active": false,
-     "date": "2026-11-24",
-     "em": 41.9418,
+     "active": true,
+     "date": "2026-12-02",
+     "em": 34.9624,
      "level": 132.54,
-     "price": 135.615,
+     "price": 149.37,
      "rung": 1,
-     "strike": 135.0
+     "strike": 139.0
     },
     "SELL_PUT": {
      "active": false,
