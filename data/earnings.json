@@ -1,6 +1,6 @@
 {
  "AMZN": {
-  "fetched": "2026-12-02",
+  "fetched": "2026-12-03",
   "last": {
    "date": "2026-10-29",
    "estimated": true,
@@ -16,7 +16,7 @@
   }
  },
  "ASST": {
-  "fetched": "2026-12-02",
+  "fetched": "2026-12-03",
   "last": {
    "date": "2026-11-09",
    "estimated": true,
@@ -32,8 +32,8 @@
   }
  },
  "BMNR": {
-  "fetched": "2026-12-02",
-  "implied_move": 0.10344491459032114,
+  "fetched": "2026-12-03",
+  "implied_move": 0.1016133549476555,
   "next": {
    "date": "2027-01-12",
    "estimated": true,
@@ -42,7 +42,7 @@
   }
  },
  "CEG": {
-  "fetched": "2026-12-02",
+  "fetched": "2026-12-03",
   "last": {
    "date": "2026-11-09",
    "estimated": true,
@@ -58,7 +58,7 @@
   }
  },
  "FNV": {
-  "fetched": "2026-12-02",
+  "fetched": "2026-12-03",
   "last": {
    "date": "2026-11-11",
    "estimated": true,
@@ -74,7 +74,7 @@
   }
  },
  "GOOG": {
-  "fetched": "2026-12-02",
+  "fetched": "2026-12-03",
   "last": {
    "date": "2026-10-28",
    "estimated": true,
@@ -90,7 +90,7 @@
   }
  },
  "HOOD": {
-  "fetched": "2026-12-02",
+  "fetched": "2026-12-03",
   "last": {
    "date": "2026-10-27",
    "estimated": true,
@@ -106,7 +106,7 @@
   }
  },
  "MRVL": {
-  "fetched": "2026-12-02",
+  "fetched": "2026-12-03",
   "last": {
    "date": "2026-12-01",
    "estimated": true,
@@ -122,7 +122,7 @@
   }
  },
  "MSTR": {
-  "fetched": "2026-12-02",
+  "fetched": "2026-12-03",
   "last": {
    "date": "2026-10-29",
    "estimated": true,
@@ -138,7 +138,7 @@
   }
  },
  "NVDA": {
-  "fetched": "2026-12-02",
+  "fetched": "2026-12-03",
   "last": {
    "date": "2026-11-17",
    "estimated": true,
@@ -164,7 +164,7 @@
   }
  },
  "SOFI": {
-  "fetched": "2026-12-02",
+  "fetched": "2026-12-03",
   "last": {
    "date": "2026-10-27",
    "estimated": true,
@@ -180,7 +180,7 @@
   }
  },
  "SPCX": {
-  "fetched": "2026-12-02",
+  "fetched": "2026-12-03",
   "next": {
    "date": "2027-01-19",
    "estimated": true,
@@ -189,7 +189,7 @@
   }
  },
  "TSLA": {
-  "fetched": "2026-12-02",
+  "fetched": "2026-12-03",
   "last": {
    "date": "2026-10-21",
    "estimated": true,
@@ -200,7 +200,7 @@
   "next": {
    "date": "2027-01-27",
    "estimated": true,
-   "source": "yfinance",
+   "source": "nasdaq",
    "timing": null
   }
  }
