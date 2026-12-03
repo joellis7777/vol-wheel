@@ -42,9 +42,9 @@
    "session": "2026-11-20"
   },
   "IBIT": {
-   "dir": "up",
-   "move": 8.58,
-   "session": "2026-11-20"
+   "dir": "down",
+   "move": -12.22,
+   "session": "2026-12-02"
   },
   "MRVL": {
    "dir": "down",
@@ -52,9 +52,9 @@
    "session": "2026-10-28"
   },
   "MSTR": {
-   "dir": "up",
-   "move": 14.05,
-   "session": "2026-11-20"
+   "dir": "down",
+   "move": -15.93,
+   "session": "2026-12-02"
   },
   "NVDA": {
    "dir": "up",
