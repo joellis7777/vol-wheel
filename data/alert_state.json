@@ -351,7 +351,7 @@
    "seen": "2026-12-03"
   },
   "IBIT": {
-   "action": "WATCH",
+   "action": "SELL_PUT",
    "alerts": {
     "LEAP_BUY": {
      "active": false,
@@ -370,12 +370,12 @@
      "strike": 42.0
     },
     "SELL_PUT": {
-     "active": false,
-     "date": "2026-11-25",
-     "em": 6.3713,
-     "price": 32.39,
+     "active": true,
+     "date": "2026-12-03",
+     "em": 6.9034,
+     "price": 29.725,
      "rung": 1,
-     "strike": 31.0
+     "strike": 27.0
     }
    },
    "seen": "2026-12-03"
@@ -413,7 +413,7 @@
    "seen": "2026-12-03"
   },
   "MSTR": {
-   "action": "WATCH",
+   "action": "SELL_PUT",
    "alerts": {
     "EARNINGS_PLAY": {
      "active": false,
@@ -450,12 +450,12 @@
      "strike": 120.0
     },
     "SELL_PUT": {
-     "active": false,
-     "date": "2026-11-24",
-     "em": 27.3824,
-     "price": 77.82,
+     "active": true,
+     "date": "2026-12-03",
+     "em": 26.8579,
+     "price": 70.7801,
      "rung": 1,
-     "strike": 70.0
+     "strike": 65.0
     }
    },
    "seen": "2026-12-03"
