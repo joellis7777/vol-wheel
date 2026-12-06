@@ -21,7 +21,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from . import alerts, data, earnings, extended, ivhistory, levels, portfolio, schedule, signals, strikes
+from . import alerts, data, earnings, extended, ivhistory, levels, portfolio, schedule, signals, strikes, value
 from .config import ROOT, load_rules, universe
 
 log = logging.getLogger("vol_wheel")
@@ -353,6 +353,9 @@ def scan_ticker(t: dict, rules: dict, gate: dict, index_hists: dict, append: boo
     if levels.in_scope(sym, rules) and np.isfinite(iv_eff):
         out["level_trades"] = levels.level_trades(opts, hist, price, iv_eff, rules["level_trades"],
                                                   nxt.get("date"), nxt.get("timing"))
+    vc = rules.get("value_scan") or {}
+    if vc.get("enabled"):
+        out["value"] = value.value_scan(opts, price, value.har_rv(close), asof, vc, nxt.get("date"), nxt.get("timing"))
     lp = rules["leap"]
     variants = lp.get("variants") or {"ira": {"min_dte": lp["min_dte"], "max_dte": lp["max_dte"], "label": "LEAP"}}
     out["leaps"] = {}

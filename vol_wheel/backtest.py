@@ -314,6 +314,8 @@ class Sim:
         min_bars = rules["backtest"].get("min_history_days", 260)
         for s in self.syms:
             f = frames[s].reindex(self.cal)
+            if variant.get("iv_scale"):     # option IV for this variant's tenor vs the 30-day input (term structure)
+                f = f.assign(iv=f["iv"] * float(variant["iv_scale"]))
             self.recs[s] = f.to_dict("records")
             self.ffclose[s] = frames[s]["close"].ffill().reindex(self.cal).to_numpy()
             valid = frames[s]["close"].dropna()
@@ -355,14 +357,23 @@ class Sim:
     def _comm(self) -> float:
         return self.bt["costs"]["per_contract"] / 100.0
 
-    def _slope(self, sym: str) -> float:
-        return self.bt["skew_slope"]["index" if sym in self.meta["vol_index_syms"] else "stock"]
+    def _slope(self, sym: str, days: float | None = None) -> float:
+        """Skew slope in ln(K/S). `skew_slope` is fitted to ~45-DTE options. With the variant's `short_skew`, shorter
+        expiries get a steeper slope, x sqrt(skew_term_days / days): skew then stays about constant per standard
+        deviation of moneyness, as on real weekly and 1-day chains (puts ~18-28% of ATM IV richer per sd OTM)."""
+        base = self.bt["skew_slope"]["index" if sym in self.meta["vol_index_syms"] else "stock"]
+        ref = self.bt.get("skew_term_days", 45)
+        if self.v.get("short_skew") and days is not None and days < ref:
+            return base * math.sqrt(ref / max(days, 1.0))
+        return base
 
     def _mark(self, o: Opt, S: float, atm: float, d: pd.Timestamp, r: float) -> float:
-        T = max((o.expiry - d).days, 0) / 365.0
-        m = bs_price(S, o.strike, T, skew_iv(atm, S, o.strike, self._slope(o.sym)), o.cp, r)
+        left = max((o.expiry - d).days, 0)
+        T = left / 365.0
+        sl = self._slope(o.sym, left)
+        m = bs_price(S, o.strike, T, skew_iv(atm, S, o.strike, sl), o.cp, r)
         if o.wing is not None:
-            m -= bs_price(S, o.wing, T, skew_iv(atm, S, o.wing, self._slope(o.sym)), o.cp, r)
+            m -= bs_price(S, o.wing, T, skew_iv(atm, S, o.wing, sl), o.cp, r)
         return m
 
     def _row(self, sym: str, i: int) -> dict | None:
@@ -564,7 +575,7 @@ class Sim:
         ri = self.v["roll_itm"]
         dte = ri.get("dte", 45)
         T = dte / 365.0
-        slope = self._slope(o.sym)
+        slope = self._slope(o.sym, dte)
         cost = mark + max(mark * self._slip(o.sym), 0.01) + self._comm()
 
         def credit(K):
@@ -602,12 +613,12 @@ class Sim:
     def _sell(self, sym, cp, K, qty, d, atm, r, dte, count=True, wing=None) -> Opt | None:
         S = self.cur_price[sym]
         T = dte / 365.0
-        mid = bs_price(S, K, T, skew_iv(atm, S, K, self._slope(sym)), cp, r)
+        mid = bs_price(S, K, T, skew_iv(atm, S, K, self._slope(sym, dte)), cp, r)
         if mid <= 0.0005 * S:
             return None
         px = mid - max(mid * self._slip(sym), 0.01) - self._comm()
         if wing is not None:
-            wmid = bs_price(S, wing, T, skew_iv(atm, S, wing, self._slope(sym)), cp, r)
+            wmid = bs_price(S, wing, T, skew_iv(atm, S, wing, self._slope(sym, dte)), cp, r)
             mid -= wmid
             px -= wmid + max(wmid * self._slip(sym), 0.01) + self._comm()
         if px <= 0:
@@ -689,10 +700,10 @@ class Sim:
             return
         atm = float(row["iv"])
         T = dte / 365.0
-        K = strike_for_delta(S, T, atm, self._put_delta(regime), "P", self._slope(s), r)
+        K = strike_for_delta(S, T, atm, self._put_delta(regime), "P", self._slope(s, dte), r)
         wing = None
         if self.v.get("put_wing_delta"):
-            wing = strike_for_delta(S, T, atm, self.v["put_wing_delta"] / 100, "P", self._slope(s), r)
+            wing = strike_for_delta(S, T, atm, self.v["put_wing_delta"] / 100, "P", self._slope(s, dte), r)
             if not 0 < wing < K:
                 return
         want = self._entry_frac(s) * E * size_mult * self._dd_mult(s, i)   # spreads: entry_pct = max loss per trade
@@ -732,7 +743,7 @@ class Sim:
                 return
         atm = float(row["iv"])
         T = dte / 365.0
-        K = strike_for_delta(S, T, atm, self._call_delta(regime), "C", self._slope(s), r)
+        K = strike_for_delta(S, T, atm, self._call_delta(regime), "C", self._slope(s, dte), r)
         if regime in self.bt.get("call_floor_regimes", ["Low", "Mid"]):
             K = max(K, self.basis[s])
         if self._sell(s, "C", K, qty, d, atm, r, dte):

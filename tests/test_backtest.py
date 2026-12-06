@@ -516,3 +516,14 @@ def test_margin_requirement_grows_and_forces_buybacks(rules):
          "entry_pct": 20, "margin_frac": 0.2, "caps": {"total": 100, "per_name": 100, "Test": 100}}
     s = _sim(rules, f, v)
     assert s.stats["margin_calls"] >= 1
+
+
+def test_short_skew_and_iv_scale(rules):
+    f = _frame(np.full(12, 100.0))
+    s = _sim(rules, f, {"short_skew": True})
+    base = rules["backtest"]["skew_slope"]["stock"]
+    assert s._slope("TEST", 45) == base and s._slope("TEST", 90) == base
+    assert abs(s._slope("TEST", 5) - base * 3.0) < 1e-9          # sqrt(45 / 5)
+    assert _sim(rules, f)._slope("TEST", 5) == base               # off by default
+    g = _sim(rules, f, {"iv_scale": 0.9})
+    assert abs(g.recs["TEST"][0]["iv"] - 0.225) < 1e-12
