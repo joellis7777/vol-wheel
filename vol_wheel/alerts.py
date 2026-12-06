@@ -44,12 +44,13 @@ log = logging.getLogger("vol_wheel.alerts")
 STATE_PATH = ROOT / "data" / "alert_state.json"
 TITLES = {"SELL_PUT": "SELL PUT", "SELL_CALL": "SELL COVERED CALL", "LEAP_BUY": "LEAP BUY",
           "PAIR_CALL": "ADD 10Δ CALL", "EARNINGS_PLAY": "EARNINGS PLAY", "LEVEL_PUT": "LEVEL PUT",
-          "LEVEL_CALL": "LEVEL CALL", "HEDGE": "HEDGE"}
+          "LEVEL_CALL": "LEVEL CALL", "VALUE_PUT": "VALUE PUT", "VALUE_CALL": "VALUE CALL", "HEDGE": "HEDGE"}
 # Direction a rung moves: puts and LEAP adds step down, calls step up; the add-on call, earnings
 # plays (one per report), level trades (one per level, see evaluate()) and the hedge don't ladder.
 RUNG_DIR = {"SELL_PUT": -1, "SELL_CALL": 1, "LEAP_BUY": -1, "PAIR_CALL": 0, "EARNINGS_PLAY": 0,
-            "LEVEL_PUT": 0, "LEVEL_CALL": 0, "HEDGE": 0}
+            "LEVEL_PUT": 0, "LEVEL_CALL": 0, "VALUE_PUT": 0, "VALUE_CALL": 0, "HEDGE": 0}
 LEVEL_SIDE = {"LEVEL_PUT": "put", "LEVEL_CALL": "call"}
+VALUE_SIDE = {"VALUE_PUT": "P", "VALUE_CALL": "C"}
 HEDGE_KEY = "_HEDGE"
 
 
@@ -135,6 +136,9 @@ def top_candidate(t: dict, trigger: str) -> dict | None:
     if trigger in LEVEL_SIDE:
         c = ((t.get("level_trades") or {}).get(LEVEL_SIDE[trigger]) or {}).get("candidates") or []
         return c[0] if c else None
+    if trigger in VALUE_SIDE:
+        c = (t.get("value") or {}).get("puts" if trigger == "VALUE_PUT" else "calls") or []
+        return c[0] if c else None
     key = {"SELL_PUT": "puts", "SELL_CALL": "calls", "PAIR_CALL": "pair_call"}.get(trigger)
     if not key:
         return None
@@ -188,10 +192,43 @@ def level_message(t: dict, trigger: str, rules: dict) -> dict:
             "tags": [ac["tags"].get(trigger, "round_pushpin")], "click": ac["dashboard_url"]}
 
 
+def value_message(t: dict, trigger: str, rules: dict) -> dict:
+    """VALUE PUT / VALUE CALL: options priced well above the realized-vol forecast, at whatever expiry is best."""
+    ac = rules["alerts"]
+    sym = t["symbol"]
+    v = t.get("value") or {}
+    put = trigger == "VALUE_PUT"
+    cands = v.get("puts" if put else "calls") or []
+    base = "strike" if put else "price"
+    lines = []
+    if cands:
+        c = cands[0]
+        lines.append(f"→ Sell {sym} {_expiry(c['expiry'], c['dte'])} {_strike(c['strike'])} {'put' if put else 'call'} "
+                     f"@ ~{_money(c['mid'])} ({abs(c['delta']) * 100:.0f}Δ)")
+    if not put:
+        cover = "⚠ Covered only: needs shares (or a LEAP)"
+        if sym in rules.get("momentum_names", []):
+            cover += f"; cover ≤ {rules.get('momentum_max_call_coverage', 50)}%"
+        lines.append(cover)
+    lines.append(header_line(t))
+    if v.get("rv"):
+        lines.append(f"Realized-vol forecast {v['rv'] * 100:.0f}% (5/20/60-day blend)")
+    for c in cands:
+        lines.append(f"{_expiry(c['expiry'], c['dte'])} {_strike(c['strike'])} · {abs(c['delta']) * 100:.0f}Δ · mid {_money(c['mid'])} · "
+                     f"{c['yield_pct']:.2f}% of {base} · IV {c['atm_iv'] * 100:.0f}% vs {c['fair_vol'] * 100:.0f}% fair "
+                     f"({c['ratio']:.2f}x) · edge {c['edge_pct']:.2f}% ({c['edge_ann_pct']:.0f}%/yr)")
+    lines.append("Edge = price minus fair value at the realized-vol forecast; shorter expiries carry more risk per day.")
+    return {"title": f"{TITLES[trigger]} · {sym}", "body": "\n".join(x for x in lines if x),
+            "priority": ac["priority"].get("value", "default"),
+            "tags": [ac["tags"].get(trigger, "gem")], "click": ac["dashboard_url"]}
+
+
 def build_message(t: dict, trigger: str, rules: dict, rung: int = 1, upgrade: bool = False,
                   rec: dict | None = None) -> dict:
     if trigger in LEVEL_SIDE:
         return level_message(t, trigger, rules)
+    if trigger in VALUE_SIDE:
+        return value_message(t, trigger, rules)
     ac = rules["alerts"]
     sym = t["symbol"]
     title = f"{TITLES[trigger]} · {sym}" + (f" · rung {rung}" if rung > 1 else "")
@@ -320,6 +357,10 @@ def triggers_for(t: dict, rules: dict) -> list[str]:
     for trig, side in LEVEL_SIDE.items():
         if trig in allowed and (lt.get(side) or {}).get("active"):
             out.append(trig)
+    flagged = (t.get("value") or {}).get("flagged") or {}
+    for trig, side in VALUE_SIDE.items():
+        if trig in allowed and flagged.get(side):
+            out.append(trig)
     return out
 
 
@@ -330,7 +371,17 @@ def trigger_record(t: dict, trigger: str, today: str, rung: int) -> dict:
            "rung": rung, "active": True}
     if trigger in LEVEL_SIDE:
         rec["level"] = ((t.get("level_trades") or {}).get(LEVEL_SIDE[trigger]) or {}).get("level")
+    if trigger in VALUE_SIDE and c:
+        rec["expiry"] = c.get("expiry")
     return rec
+
+
+def value_recent(rec: dict, today: str, days: int) -> bool:
+    """Alerted for this name and side within `days` days (rich IV tends to last; don't repeat daily)."""
+    try:
+        return (date.fromisoformat(today) - date.fromisoformat(rec["date"])).days < days
+    except (KeyError, ValueError):
+        return False
 
 
 def level_recent(rec: dict, t: dict, trigger: str, today: str, days: int) -> bool:
@@ -379,6 +430,12 @@ def evaluate(result: dict, state: dict, today: str, rules: dict) -> tuple[list[d
                     rec, t, trig, today, rules.get("level_trades", {}).get("realert_days", 5)):
                 rec["active"] = True
                 continue
+            if trig in VALUE_SIDE and rec is not None and value_recent(
+                    rec, today, rules.get("value_scan", {}).get("realert_days", 3)):
+                rec["active"] = True
+                continue
+            if trig in VALUE_SIDE and rec is not None and rec.get("date") != today:
+                rec["active"] = False  # flagged again after the quiet period: alert again
             if trig in LEVEL_SIDE and rec is not None and rec.get("active") and rec.get("date") != today:
                 rec["active"] = False  # a new level (or the window passed) alerts again
             if rec is None or (not rec.get("active") and rec.get("date") != today):

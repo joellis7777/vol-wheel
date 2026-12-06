@@ -286,15 +286,38 @@ level_trades:
     stretch_em: 2.0         # price at least 2 weekly moves above the 21-day EMA
     strike_em: 1.0          # strikes at least 1 expected move (to expiry) above the price
 
+# Value scan (Jordan, 2026-12-06): flag options priced well above the realized-vol forecast at ANY expiry from 2 to 60 DTE,
+# not just the ~45-DTE monthly (vol_wheel/value.py). Fair vol = sqrt(0.35 HV5² + 0.35 HV20² + 0.30 HV60²), per expiry
+# in trading days; ratio = the expiry's ATM IV / fair vol; edge = sell price - fair price (skew kept) as % of collateral.
+# Caveat from the SPY 2011-26 check: on the index, IV beat the next week's / month's realized vol on ~80-85% of days in
+# every ratio bucket, so the ratio doesn't time index entries; it matters most on single stocks, where IV is often
+# below realized (Oct-Dec 2026: NVDA, TSLA, MRVL, CEG well below).
+value_scan:
+  enabled: true
+  dte: [5, 60]              # 2-4 DTE quotes are noisy (a Friday quote on a Monday expiry is one session of variance)
+  delta: [10, 35]
+  max_spread_pct: 15        # of mid (or max_spread_abs)
+  max_spread_abs: 0.05
+  min_open_interest: 50
+  spread_cost_frac: 0.25    # assume a fill a quarter of the spread below the mid
+  commission: 0.65          # per contract
+  rate: 0.04
+  min_ratio: 1.0            # candidates only from expiries priced at or above the fair vol
+  min_edge_pct: 0.05        # and at least 0.05% of collateral of edge per trade (after the spread cost)
+  flag_ratio: 1.2           # flagged (dashboard badge + alert): ratio >= 1.2 ...
+  flag_edge_ann_pct: 5      # ... and edge >= 5% of collateral per year
+  top_n: 3                  # best strike per expiry, top 3 expiries by annualized edge
+  realert_days: 3           # one VALUE alert per name and side per 3 days while it stays flagged
+
 alerts:
   enabled: true
   ntfy_server: https://ntfy.sh  # topic comes from the NTFY_TOPIC repo secret, never from here
   dashboard_url: https://joellis7777.github.io/vol-wheel/
-  triggers: [SELL_PUT, SELL_CALL, LEAP_BUY, PAIR_CALL, EARNINGS_PLAY, LEVEL_PUT, LEVEL_CALL, EXT_MOVE, HEDGE, CORE_ADD, CORE_TRIM, PICK_ENTRY, PICK_EXIT, BTC_WARNING]
+  triggers: [SELL_PUT, SELL_CALL, LEAP_BUY, PAIR_CALL, EARNINGS_PLAY, LEVEL_PUT, LEVEL_CALL, VALUE_PUT, VALUE_CALL, EXT_MOVE, HEDGE, CORE_ADD, CORE_TRIM, PICK_ENTRY, PICK_EXIT, BTC_WARNING]
   sizing_tier: 500000           # CSP eligibility in the message is shown for this account size
   max_rungs: 3                  # re-alert when price reaches rung 2 and 3 (1 and 2 expected moves past the last alerted strike)
   daily_digest: true            # one low-priority post-close message listing WATCH names
-  priority: {trigger: high, upgrade_from_watch: default, digest: low, hedge: default, level: default, extended: high}
+  priority: {trigger: high, upgrade_from_watch: default, digest: low, hedge: default, level: default, value: default, extended: high}
   tags:
     SELL_PUT: chart_with_downwards_trend
     SELL_CALL: chart_with_upwards_trend
@@ -303,6 +326,8 @@ alerts:
     EARNINGS_PLAY: date
     LEVEL_PUT: round_pushpin
     LEVEL_CALL: round_pushpin
+    VALUE_PUT: gem
+    VALUE_CALL: gem
     EXT_MOVE: crescent_moon
     HEDGE: shield
     DIGEST: eyes
@@ -1275,3 +1300,107 @@ backtest:
        contract: {mult: 2, per_share: 41}, div_yield_pct: 0.7}
     - {name: mnq_tr_15, label: "MNQ 1.5x, 1.0x below a falling 200-day", symbols: [QQQ], mode: futures, lev: 1.5,
        trend: {sma: 200, slope_days: 20, lev_down: 1.0}, contract: {mult: 2, per_share: 41}, div_yield_pct: 0.7}
+
+    # Short-DTE wheel held to expiry vs 45 DTE managed (Jordan 2026-12-06: "sell shorter DTE, let them expire, flip
+    # sides more often"). Classic wheel: 30Δ puts on the cash, 30Δ calls on every assigned share (call strike >= cost
+    # basis in Low/Mid as in the rulebook), 80% cap. Held to expiry = take_profit_pct 100 + decide_dte 0.
+    # short_skew: true steepens the skew for short expiries (constant per sd, as on real weekly chains).
+    - {name: qqq_w7, label: "QQQ wheel · 7 DTE held to expiry, calls always", symbols: [QQQ], mode: always, entry_pct: 20, entry_every_days: 1,
+       min_ivr: 0, put_delta: 30, call_delta: 30, dte: 7, take_profit_pct: 100, decide_dte: 0, calls: always, short_skew: true,
+       caps: {total: 80, per_name: 80, Index: 80}}
+    - {name: qqq_w14, label: "QQQ wheel · 14 DTE held to expiry, calls always", symbols: [QQQ], mode: always, entry_pct: 20, entry_every_days: 1,
+       min_ivr: 0, put_delta: 30, call_delta: 30, dte: 14, take_profit_pct: 100, decide_dte: 0, calls: always, short_skew: true,
+       caps: {total: 80, per_name: 80, Index: 80}}
+    - {name: qqq_w30, label: "QQQ wheel · 30 DTE held to expiry, calls always", symbols: [QQQ], mode: always, entry_pct: 20, entry_every_days: 1,
+       min_ivr: 0, put_delta: 30, call_delta: 30, dte: 30, take_profit_pct: 100, decide_dte: 0, calls: always, short_skew: true,
+       caps: {total: 80, per_name: 80, Index: 80}}
+    - {name: qqq_w45, label: "QQQ wheel · 45 DTE held to expiry, calls always", symbols: [QQQ], mode: always, entry_pct: 20, entry_every_days: 1,
+       min_ivr: 0, put_delta: 30, call_delta: 30, dte: 45, take_profit_pct: 100, decide_dte: 0, calls: always, short_skew: true,
+       caps: {total: 80, per_name: 80, Index: 80}}
+    - {name: qqq_w45m, label: "QQQ wheel · 45 DTE, 50% / 21 DTE, calls always", symbols: [QQQ], mode: always, entry_pct: 20, entry_every_days: 1,
+       min_ivr: 0, put_delta: 30, call_delta: 30, dte: 45, calls: always, short_skew: true,
+       caps: {total: 80, per_name: 80, Index: 80}}
+    - {name: qqq_w7_flat, label: "QQQ wheel · 7 DTE held to expiry, calls always, flat skew", symbols: [QQQ], mode: always, entry_pct: 20, entry_every_days: 1,
+       min_ivr: 0, put_delta: 30, call_delta: 30, dte: 7, take_profit_pct: 100, decide_dte: 0, calls: always,
+       caps: {total: 80, per_name: 80, Index: 80}}
+    - {name: qqq_p7_spike, label: "QQQ · 7 DTE puts held to expiry, calls only on up-spikes", symbols: [QQQ], mode: always, entry_pct: 20, entry_every_days: 1,
+       min_ivr: 0, put_delta: 30, call_delta: 30, dte: 7, take_profit_pct: 100, decide_dte: 0, calls: spike, short_skew: true,
+       caps: {total: 80, per_name: 80, Index: 80}}
+    - {name: qqq_p45_spike, label: "QQQ · 45 DTE puts 50% / 21 DTE, calls only on up-spikes", symbols: [QQQ], mode: always, entry_pct: 20, entry_every_days: 1,
+       min_ivr: 0, put_delta: 30, call_delta: 30, dte: 45, calls: spike, short_skew: true,
+       caps: {total: 80, per_name: 80, Index: 80}}
+    - {name: spy_w7, label: "SPY wheel · 7 DTE held to expiry, calls always", symbols: [SPY], mode: always, entry_pct: 20, entry_every_days: 1,
+       min_ivr: 0, put_delta: 30, call_delta: 30, dte: 7, take_profit_pct: 100, decide_dte: 0, calls: always, short_skew: true,
+       caps: {total: 80, per_name: 80, Index: 80}}
+    - {name: spy_w14, label: "SPY wheel · 14 DTE held to expiry, calls always", symbols: [SPY], mode: always, entry_pct: 20, entry_every_days: 1,
+       min_ivr: 0, put_delta: 30, call_delta: 30, dte: 14, take_profit_pct: 100, decide_dte: 0, calls: always, short_skew: true,
+       caps: {total: 80, per_name: 80, Index: 80}}
+    - {name: spy_w30, label: "SPY wheel · 30 DTE held to expiry, calls always", symbols: [SPY], mode: always, entry_pct: 20, entry_every_days: 1,
+       min_ivr: 0, put_delta: 30, call_delta: 30, dte: 30, take_profit_pct: 100, decide_dte: 0, calls: always, short_skew: true,
+       caps: {total: 80, per_name: 80, Index: 80}}
+    - {name: spy_w45, label: "SPY wheel · 45 DTE held to expiry, calls always", symbols: [SPY], mode: always, entry_pct: 20, entry_every_days: 1,
+       min_ivr: 0, put_delta: 30, call_delta: 30, dte: 45, take_profit_pct: 100, decide_dte: 0, calls: always, short_skew: true,
+       caps: {total: 80, per_name: 80, Index: 80}}
+    - {name: spy_w45m, label: "SPY wheel · 45 DTE, 50% / 21 DTE, calls always", symbols: [SPY], mode: always, entry_pct: 20, entry_every_days: 1,
+       min_ivr: 0, put_delta: 30, call_delta: 30, dte: 45, calls: always, short_skew: true,
+       caps: {total: 80, per_name: 80, Index: 80}}
+    - {name: spy_w7_flat, label: "SPY wheel · 7 DTE held to expiry, calls always, flat skew", symbols: [SPY], mode: always, entry_pct: 20, entry_every_days: 1,
+       min_ivr: 0, put_delta: 30, call_delta: 30, dte: 7, take_profit_pct: 100, decide_dte: 0, calls: always,
+       caps: {total: 80, per_name: 80, Index: 80}}
+    - {name: spy_p7_spike, label: "SPY · 7 DTE puts held to expiry, calls only on up-spikes", symbols: [SPY], mode: always, entry_pct: 20, entry_every_days: 1,
+       min_ivr: 0, put_delta: 30, call_delta: 30, dte: 7, take_profit_pct: 100, decide_dte: 0, calls: spike, short_skew: true,
+       caps: {total: 80, per_name: 80, Index: 80}}
+    - {name: spy_p45_spike, label: "SPY · 45 DTE puts 50% / 21 DTE, calls only on up-spikes", symbols: [SPY], mode: always, entry_pct: 20, entry_every_days: 1,
+       min_ivr: 0, put_delta: 30, call_delta: 30, dte: 45, calls: spike, short_skew: true,
+       caps: {total: 80, per_name: 80, Index: 80}}
+    - {name: mstr_w7, label: "MSTR wheel · 7 DTE held to expiry, calls always", symbols: [MSTR], mode: always, entry_pct: 20, entry_every_days: 1,
+       min_ivr: 0, put_delta: 30, call_delta: 30, dte: 7, take_profit_pct: 100, decide_dte: 0, calls: always, short_skew: true,
+       caps: {total: 80, per_name: 80, Crypto: 80}, start: "2020-09-01"}
+    - {name: mstr_w14, label: "MSTR wheel · 14 DTE held to expiry, calls always", symbols: [MSTR], mode: always, entry_pct: 20, entry_every_days: 1,
+       min_ivr: 0, put_delta: 30, call_delta: 30, dte: 14, take_profit_pct: 100, decide_dte: 0, calls: always, short_skew: true,
+       caps: {total: 80, per_name: 80, Crypto: 80}, start: "2020-09-01"}
+    - {name: mstr_w30, label: "MSTR wheel · 30 DTE held to expiry, calls always", symbols: [MSTR], mode: always, entry_pct: 20, entry_every_days: 1,
+       min_ivr: 0, put_delta: 30, call_delta: 30, dte: 30, take_profit_pct: 100, decide_dte: 0, calls: always, short_skew: true,
+       caps: {total: 80, per_name: 80, Crypto: 80}, start: "2020-09-01"}
+    - {name: mstr_w45, label: "MSTR wheel · 45 DTE held to expiry, calls always", symbols: [MSTR], mode: always, entry_pct: 20, entry_every_days: 1,
+       min_ivr: 0, put_delta: 30, call_delta: 30, dte: 45, take_profit_pct: 100, decide_dte: 0, calls: always, short_skew: true,
+       caps: {total: 80, per_name: 80, Crypto: 80}, start: "2020-09-01"}
+    - {name: mstr_w45m, label: "MSTR wheel · 45 DTE, 50% / 21 DTE, calls always", symbols: [MSTR], mode: always, entry_pct: 20, entry_every_days: 1,
+       min_ivr: 0, put_delta: 30, call_delta: 30, dte: 45, calls: always, short_skew: true,
+       caps: {total: 80, per_name: 80, Crypto: 80}, start: "2020-09-01"}
+    - {name: mstr_w7_flat, label: "MSTR wheel · 7 DTE held to expiry, calls always, flat skew", symbols: [MSTR], mode: always, entry_pct: 20, entry_every_days: 1,
+       min_ivr: 0, put_delta: 30, call_delta: 30, dte: 7, take_profit_pct: 100, decide_dte: 0, calls: always,
+       caps: {total: 80, per_name: 80, Crypto: 80}, start: "2020-09-01"}
+    - {name: mstr_p7_spike, label: "MSTR · 7 DTE puts held to expiry, calls only on up-spikes", symbols: [MSTR], mode: always, entry_pct: 20, entry_every_days: 1,
+       min_ivr: 0, put_delta: 30, call_delta: 30, dte: 7, take_profit_pct: 100, decide_dte: 0, calls: spike, short_skew: true,
+       caps: {total: 80, per_name: 80, Crypto: 80}, start: "2020-09-01"}
+    - {name: mstr_p45_spike, label: "MSTR · 45 DTE puts 50% / 21 DTE, calls only on up-spikes", symbols: [MSTR], mode: always, entry_pct: 20, entry_every_days: 1,
+       min_ivr: 0, put_delta: 30, call_delta: 30, dte: 45, calls: spike, short_skew: true,
+       caps: {total: 80, per_name: 80, Crypto: 80}, start: "2020-09-01"}
+    - {name: qqq_w7_ts, label: "QQQ wheel · 7 DTE held to expiry, calls always, IV x0.92 (term structure)", symbols: [QQQ],
+       mode: always, entry_pct: 20, entry_every_days: 1, min_ivr: 0, put_delta: 30, call_delta: 30, dte: 7,
+       take_profit_pct: 100, decide_dte: 0, calls: always, short_skew: true, iv_scale: 0.92, caps: {total: 80, per_name: 80, Index: 80}}
+    - {name: qqq_w14_ts, label: "QQQ wheel · 14 DTE held to expiry, calls always, IV x0.95 (term structure)", symbols: [QQQ],
+       mode: always, entry_pct: 20, entry_every_days: 1, min_ivr: 0, put_delta: 30, call_delta: 30, dte: 14,
+       take_profit_pct: 100, decide_dte: 0, calls: always, short_skew: true, iv_scale: 0.95, caps: {total: 80, per_name: 80, Index: 80}}
+    - {name: qqq_p7_spike_ts, label: "QQQ · 7 DTE puts held to expiry, calls on up-spikes, IV x0.92", symbols: [QQQ],
+       mode: always, entry_pct: 20, entry_every_days: 1, min_ivr: 0, put_delta: 30, call_delta: 30, dte: 7,
+       take_profit_pct: 100, decide_dte: 0, calls: spike, short_skew: true, iv_scale: 0.92, caps: {total: 80, per_name: 80, Index: 80}}
+    - {name: spy_w7_ts, label: "SPY wheel · 7 DTE held to expiry, calls always, IV x0.92 (term structure)", symbols: [SPY],
+       mode: always, entry_pct: 20, entry_every_days: 1, min_ivr: 0, put_delta: 30, call_delta: 30, dte: 7,
+       take_profit_pct: 100, decide_dte: 0, calls: always, short_skew: true, iv_scale: 0.92, caps: {total: 80, per_name: 80, Index: 80}}
+    - {name: spy_w14_ts, label: "SPY wheel · 14 DTE held to expiry, calls always, IV x0.95 (term structure)", symbols: [SPY],
+       mode: always, entry_pct: 20, entry_every_days: 1, min_ivr: 0, put_delta: 30, call_delta: 30, dte: 14,
+       take_profit_pct: 100, decide_dte: 0, calls: always, short_skew: true, iv_scale: 0.95, caps: {total: 80, per_name: 80, Index: 80}}
+    - {name: spy_p7_spike_ts, label: "SPY · 7 DTE puts held to expiry, calls on up-spikes, IV x0.92", symbols: [SPY],
+       mode: always, entry_pct: 20, entry_every_days: 1, min_ivr: 0, put_delta: 30, call_delta: 30, dte: 7,
+       take_profit_pct: 100, decide_dte: 0, calls: spike, short_skew: true, iv_scale: 0.92, caps: {total: 80, per_name: 80, Index: 80}}
+    - {name: mstr_w7_ts, label: "MSTR wheel · 7 DTE held to expiry, calls always, IV x0.92 (term structure)", symbols: [MSTR],
+       mode: always, entry_pct: 20, entry_every_days: 1, min_ivr: 0, put_delta: 30, call_delta: 30, dte: 7,
+       take_profit_pct: 100, decide_dte: 0, calls: always, short_skew: true, iv_scale: 0.92, caps: {total: 80, per_name: 80, Crypto: 80}, start: "2020-09-01"}
+    - {name: mstr_w14_ts, label: "MSTR wheel · 14 DTE held to expiry, calls always, IV x0.95 (term structure)", symbols: [MSTR],
+       mode: always, entry_pct: 20, entry_every_days: 1, min_ivr: 0, put_delta: 30, call_delta: 30, dte: 14,
+       take_profit_pct: 100, decide_dte: 0, calls: always, short_skew: true, iv_scale: 0.95, caps: {total: 80, per_name: 80, Crypto: 80}, start: "2020-09-01"}
+    - {name: mstr_p7_spike_ts, label: "MSTR · 7 DTE puts held to expiry, calls on up-spikes, IV x0.92", symbols: [MSTR],
+       mode: always, entry_pct: 20, entry_every_days: 1, min_ivr: 0, put_delta: 30, call_delta: 30, dte: 7,
+       take_profit_pct: 100, decide_dte: 0, calls: spike, short_skew: true, iv_scale: 0.92, caps: {total: 80, per_name: 80, Crypto: 80}, start: "2020-09-01"}

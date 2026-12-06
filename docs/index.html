@@ -489,6 +489,7 @@ footer { text-align: center; color: var(--faint); font-size: 12.5px; margin-top:
         (et && t.earnings.in_window ? '<div class="earn-line">' + esc(et.line) + "</div>" : "") +
         '<div class="reason">' + esc((t.reasons || []).join(" · ")) + "</div>" +
         levelLine(t) +
+        valueLine(t) +
       "</button>" +
       '<div class="body">' + body(t) + "</div>" +
     "</article>";
@@ -533,6 +534,39 @@ footer { text-align: center; color: var(--faint); font-size: 12.5px; margin-top:
         (lv.mode === "discovery" ? " (price discovery)" : " near the " + esc(lv.kind) + " " + money(lv.level, 2)));
     });
     return out.length ? '<div class="earn-line">📍 ' + out.join(" · ") + "</div>" : "";
+  }
+
+  function valueLine(t) {
+    var v = t.value || {}, f = v.flagged || {}, out = [];
+    [["puts", "P", "put"], ["calls", "C", "call"]].forEach(function (x) {
+      if (!f[x[1]] || !(v[x[0]] || []).length) return;
+      var c = v[x[0]][0];
+      out.push("Value " + x[2] + ": " + money(c.strike, c.strike % 1 ? 2 : 0) + " " + esc(c.expiry.slice(5)) + " (" + c.dte + "d) @ " + money(c.mid, 2) +
+        " · IV " + num(c.ratio, 2) + "× fair · edge " + num(c.edge_pct, 2) + "%" + (x[1] === "C" ? " · covered only" : ""));
+    });
+    return out.length ? '<div class="earn-line">💎 ' + out.join(" · ") + "</div>" : "";
+  }
+
+  function valueSection(t) {
+    var v = t.value;
+    if (!v) return "";
+    var ex = (v.expiries || []).filter(function (e) { return e.ratio != null || e.skipped; });
+    var h = '<h3>Value by expiry <span class="hint">· realized-vol forecast ' + pct(v.rv, 0) + " (5/20/60-day blend)</span></h3>";
+    if (v.note) return h + '<div class="empty">' + esc(v.note) + "</div>";
+    h += '<div class="legend">' + ex.map(function (e) {
+      return esc(e.expiry.slice(5)) + " " + e.dte + "d " + (e.skipped ? esc(e.skipped) : num(e.ratio, 2) + "×");
+    }).join(" · ") + "</div>";
+    [["puts", "put"], ["calls", "call (covered only)"]].forEach(function (x) {
+      (v[x[0]] || []).forEach(function (c) {
+        h += '<div class="strike"><div class="top"><span class="k">' + money(c.strike, c.strike % 1 ? 2 : 0) + " " + x[1] + " · " + esc(c.expiry.slice(5)) + " (" + c.dte + "d)</span>" +
+          '<span class="meta">' + num(Math.abs(c.delta) * 100) + "Δ · mid " + money(c.mid, 2) + " · " + num(c.yield_pct, 2) + "% of " + (x[0] === "puts" ? "strike" : "price") +
+          " · IV " + pct(c.atm_iv, 0) + " vs fair " + pct(c.fair_vol, 0) + " (" + num(c.ratio, 2) + "×) · edge " + num(c.edge_pct, 2) + "% / " + num(c.edge_ann_pct, 0) + "% a yr · " +
+          num(c.spread_pct, 0) + "% spread</span></div></div>";
+      });
+    });
+    if (!(v.puts || []).length && !(v.calls || []).length) h += '<div class="empty">No expiry is priced above the realized-vol forecast after costs.</div>';
+    return h + '<div class="legend">Edge = sell price (a quarter of the spread below mid) minus fair value at the realized-vol forecast, skew kept. ' +
+      "Ratio = the expiry's ATM IV ÷ that forecast. Flagged at ≥ 1.2× and ≥ 5%/yr. Shorter expiries show more edge per year and carry more risk per day.</div>";
   }
 
   function levelSection(t) {
@@ -617,6 +651,7 @@ footer { text-align: center; color: var(--faint); font-size: 12.5px; margin-top:
       if (!ep.side || ep.side === "C") h += side(t, "calls", "Earnings calls (covered only)", "C", ep, lim, ep.size_frac);
     }
     h += levelSection(t);
+    h += valueSection(t);
     h += side(t, "puts", "Puts", "P");
     if (t.pair_call && t.pair_call.candidates && t.pair_call.candidates.length) h += side(t, "pair_call", "Alongside: 10Δ covered call", "C");
     h += side(t, "calls", "Calls (covered only)", "C");

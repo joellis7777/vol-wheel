@@ -140,6 +140,12 @@ people and theses (Jordi Visser, Jordan's research); the system handles entries,
 
 ## Change log
 
+- 2026-12-06 (later): value scan across expiries (Jordan): the scanner flags options priced ≥ 1.2x a 5/20/60-day
+  realized-vol forecast at any expiry from 5 to 60 DTE. Most useful on single stocks and crypto names; on SPY the ratio
+  didn't time entries (IV beat later realized vol on ~80–85% of days at every ratio).
+- 2026-12-06: short-DTE wheel test (Jordan). Among wheels that flip sides, 7–14 DTE held to expiry beats 45 DTE (QQQ
+  ~10–12% vs 7.5–8.5%) because the account re-enters faster after a call-away, but it still trails keeping assigned
+  shares with calls only on up-spikes (~13%) and QQQ held (14.7%). No change to the recommended build yet.
 - 2026-11-03: SLV added to the scanner (Hard asset bucket, opportunistic). Silver in the core tested and not adopted:
   beta ~1.5 to gold with a lower return (2006→ 5.9% vs 8.7%, −76% vs −46%); tilting toward silver at gold's lows
   lowered return. Gold stays the core metal.

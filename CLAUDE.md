@@ -105,6 +105,11 @@ changes, update this list in the same change.
   IRA leverage would be long MES/MNQ above 1x; the backtest showed it scales risk without improving Sharpe. The core
   and wheel stay on QQQ (and the ETFs). Futures (MES/MNQ, 60/40 tax) are to be revisited for a future taxable trading
   sleeve; `mode: futures` stays in the backtester for that.
+- **Value at any expiry** (Jordan, 2026-12-06): the scanner flags options priced well above the realized-vol forecast
+  at any expiry from 5 to 60 DTE, not only the ~45-DTE monthly (`value_scan`, VALUE_PUT / VALUE_CALL). Pushback given:
+  theta/premium isn't edge (theta = the market's charge for expected moves; the edge is IV above the realized vol that
+  follows); on SPY the IV/realized ratio didn't sort good days from bad (IV beat the next week/month on ~80-85% of days in
+  every bucket), so the flag matters most on single stocks and crypto names, where IV is often below realized.
 - **Working style:** Jordan wants to discuss strategy *and* build in the same session. Engage on the
   trading logic (push back, flag rulebook conflicts, suggest tests) — don't just implement.
 - **The rulebook is a starting hypothesis, not a constraint** (Jordan, 2026-10-11): the goal is to
@@ -509,6 +514,26 @@ backtest changes the picture: edit it in the same change and add a line to its c
     on VIX x 0.79 (VIX1D's median ratio), skew 0.2: +0.3–1.8%/yr with −36 to −44% max DD (2008-10-15 −7%, 2020-03-12
     −7% of the account in a day); skew 0.1: −5 to −6%/yr. QQQ worse than SPY at every setting. So the trade lives on
     the wing's skew, wins ~87–90% of days, and gives a year's edge back in one gap. Not adopted.
+  - Short-DTE wheel held to expiry, flipping sides (Jordan 2026-12-06, `{qqq,spy,mstr}_w{7,14,30,45}`, `_w45m`, `_p7_spike`,
+    `_p45_spike`, `_ts`; classic wheel: 30Δ puts on the cash, 30Δ calls on every assigned share, 80% cap, held to expiry;
+    `short_skew` steepens skew for short expiries; `_ts` = IV x 0.92 (7 DTE) / 0.95 (14 DTE) for the term structure:
+    VIX9D/VIX median 0.94 since 2011, 0.92 when VIX < 20). Market check: 9-day IV vs the next 6 days' realized vol
+    median 1.38 vs 30-day 1.37, so weeklies are as rich per unit of variance as monthlies, no richer. QQQ 2007→ CAGR /
+    max DD: 7 DTE 11.9% / −42% (IV x0.92: 9.9%), 14 DTE 10.7% (9.4%), 30 DTE 9.1%, 45 DTE to expiry 8.5% / −37%, 45 DTE
+    50% / 21 DTE 7.5%; SPY 7 DTE 10.0% (8.4%) vs 45 managed 5.9%. Start-every-January 5y medians: QQQ 7 DTE 13.3 (11.1
+    at x0.92) vs 45 to expiry 8.9 vs 45 managed 7.4; SPY 7 DTE 10.4 vs 6.7. So among wheels that flip sides, shorter is
+    better: a called-away account re-enters within days (~43% of days in shares vs 24–28%) and each call caps a week of
+    upside, not six. QQQ 7 DTE: ~18 assignments and ~12 call-aways a year, ~88 puts sold. Gross premium 14%/yr of equity
+    vs 7.7% for 45 to expiry, but the 45 managed book grosses 16.6% (recycles at 50%) and nets least: gross isn't
+    return. Still behind keeping assigned shares (calls only on up-spikes): QQQ 7 DTE puts + spike calls 13.1% (x0.92),
+    45 DTE 12.8%, 5y medians 13.6 / 11.1; QQQ held 14.7% (16.0) / −54%. MSTR (modelled IV): 7 DTE 20.7% (11.2–28.3% across
+    IV mults) vs 45 managed 17.6% vs held 28.4%; earnings weeks not modelled. The edge moves ~2 pts/yr per 8% of IV.
+  - Does IV vs realized vol time index entries? (2026-12-06, research script outside the repo; SPY 2011→, VIX9D vs the next
+    6 sessions, VIX vs the next 21.) Best realized-vol forecaster: sqrt(0.35 HV5² + 0.35 HV20² + 0.30 HV60²) (log-error sd
+    0.47 / 0.42, bias +0.13 / +0.02) vs HV20 0.50 / 0.45, HV60, max(HV20 pre-move, HV60) (bias +0.24 / +0.13: too high).
+    IV / forecast median 1.23 (9-day) and 1.31 (30-day). Bucketed by that ratio, IV beat the realized vol that followed on
+    80–86% of days in every bucket from < 0.8 to > 2, and the variance premium wasn't monotone in the ratio (it's largest
+    when vol is high in absolute terms, i.e. high IVR). On the index the ratio doesn't pick better days; IV level does.
   - Index futures leverage in the IRA (2026-10-28, `mode: futures`, `mes_*` / `mnq_*`; long MES/MNQ notional vs equity,
     T-bills on cash not held as margin, futures carry = T-bill rate minus dividends, IRA margin 125% of a VIX-scaled
     initial, forced cuts). 2007→ CAGR / max DD / Sharpe: MES 1.0x 10.5% / −56% / 0.53 (SPY price-only 8.8%); 1.25x
@@ -585,6 +610,7 @@ vol_wheel/
   futures.py               index futures exposure in an IRA: leverage, dip ladder or trend gate, IRA margin, forced cuts (`mode: futures`)
   extended.py              pre-market / after-hours price watch (quotes endpoint) -> docs/data/extended.json, EXT_MOVE
   ladder.py                scale-in/out ladder via limit orders or options at the same levels (`mode: ladder`)
+  value.py                 value scan across expiries: IV vs a 5/20/60-day realized-vol forecast, edge vs fair price (VALUE_*)
   levels.py                level trades: short-dated puts/calls at swing lows/highs or stretched price discovery
   sleeve.py                long-call convexity sleeve: premium-sized calls/debit spreads with delta exits (`mode: sleeve`)
 data/iv_history/{SYM}.csv  date,iv30 (vol points),price — appended once per market date (post-close only)
@@ -670,6 +696,16 @@ NTFY_TOPIC=... python -m vol_wheel.alerts --test           # test notification
 - Body: price/change, regime, IVR (+source), top-scored strike with expiry, delta, mid, annualized,
   the value reason, and CSP eligibility at `alerts.sizing_tier` ($500k).
 - `alerts.daily_digest`: one low-priority post-close message listing WATCH names, once per day.
+- VALUE_PUT / VALUE_CALL (`value.py`, config `value_scan`, Jordan 2026-12-06): every expiry of 5–60 DTE; fair vol =
+  sqrt(0.35 HV5² + 0.35 HV20² + 0.30 HV60²) turned into calendar time by the expiry's trading days (a Friday quote on a
+  Monday expiry is one session); ratio = the expiry's ATM IV / fair vol; per OTM strike of 10–35Δ (spread ≤ 15% of mid,
+  OI ≥ 50) edge = mid − ¼ spread − commission − fair price (fair IV = the strike's IV x fair / ATM, so skew isn't counted
+  as edge), as % of the strike (puts) or price (calls), per trade and x 365/DTE. Candidates need ratio ≥ 1.0 and edge ≥
+  0.05%; best strike per expiry, top 3 by annualized edge (which favors short expiries: same vol gap, more gamma).
+  Flagged at ratio ≥ 1.2 and ≥ 5%/yr; expiries spanning earnings skipped. Alert once per name and side per 3 days
+  (`realert_days`); calls say "covered only". Card: a 💎 line and a "Value by expiry" section (ratio per expiry).
+  First real run (2026-12-04 quotes): flagged IBIT (5 DTE 1.49x after a −12% day), MSTR (7 DTE 1.25x), BMNR (1.31x),
+  GLD calls; SPY/QQQ 0.9x (realized still high after November), NVDA/TSLA/MRVL/CEG 0.65–0.9x (IV below realized).
 - LEVEL_PUT / LEVEL_CALL (`levels.py`, config `level_trades`; single stocks = universe minus `earnings.etfs`):
   shortest expiry of 2–9 DTE; level = nearest swing low below / swing high above (lowest/highest of 10 bars each
   side, 120 days) within 1.5 one-week expected moves; strikes from the level to 5% inside it, 10–50Δ, spread ≤ 15%
@@ -935,6 +971,9 @@ parsed from CBOE with no fallback needed; history goes back to ~2004 for most na
   per_share} (MES {5, 10} on SPY, MNQ {2, 41} on QQQ), `whole_contracts` + `account` for lumpy small accounts;
   carry = T-bills − `div_yield_pct`; `margin` {base_pct, per_vol_pct (x the vol index), init_ratio, ira_mult, stress};
   margin cash earns nothing (`margin_earns`); the broker cuts contracts when the requirement exceeds equity.
+- Wheel variants (`Sim`): `short_skew: true` scales the skew slope by sqrt(skew_term_days / days) for expiries shorter than
+  45 days (about constant per sd, as on real weekly chains); `iv_scale` multiplies the variant's option IV (term
+  structure: weeklies ~0.92–0.94 x the 30-day IV). Hold to expiry with `take_profit_pct: 100` + `decide_dte: 0`.
 - Local runs: `--only name1,name2 --out <scratch dir>` runs a subset without touching docs/backtest.
 - Known biases: today's universe applied to the past, no dividends, no earnings IV, BS prices.
 
