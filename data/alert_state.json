@@ -1,5 +1,5 @@
 {
- "digest_date": "2026-12-04",
+ "digest_date": "2026-12-07",
  "extended": {
   "AMZN": {
    "dir": "down",
@@ -636,7 +636,7 @@
      "strike": 33.0
     },
     "VALUE_CALL": {
-     "active": true,
+     "active": false,
      "date": "2026-12-07",
      "em": 7.0527,
      "expiry": "2026-12-14",
@@ -645,7 +645,7 @@
      "strike": 42.5
     },
     "VALUE_PUT": {
-     "active": true,
+     "active": false,
      "date": "2026-12-07",
      "em": 7.0527,
      "expiry": "2026-12-14",
