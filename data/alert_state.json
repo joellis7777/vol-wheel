@@ -129,7 +129,7 @@
      "strike": 210.0
     },
     "LEVEL_CALL": {
-     "active": true,
+     "active": false,
      "date": "2026-12-04",
      "em": 30.3518,
      "level": 258.08,
@@ -138,7 +138,7 @@
      "strike": 257.5
     },
     "LEVEL_PUT": {
-     "active": true,
+     "active": false,
      "date": "2026-12-02",
      "em": 30.7634,
      "level": 244.3,
@@ -147,7 +147,7 @@
      "strike": 255.0
     }
    },
-   "seen": "2026-12-04"
+   "seen": "2026-12-07"
   },
   "ASST": {
    "action": "WATCH",
@@ -162,7 +162,7 @@
      "strike": 22.5
     }
    },
-   "seen": "2026-12-04"
+   "seen": "2026-12-07"
   },
   "BMNR": {
    "action": "WATCH",
@@ -209,7 +209,7 @@
      "strike": 11.0
     },
     "VALUE_CALL": {
-     "active": true,
+     "active": false,
      "date": "2026-12-04",
      "em": 4.1318,
      "expiry": "2026-12-11",
@@ -218,7 +218,7 @@
      "strike": 13.5
     },
     "VALUE_PUT": {
-     "active": true,
+     "active": false,
      "date": "2026-12-04",
      "em": 4.1318,
      "expiry": "2026-12-11",
@@ -227,7 +227,7 @@
      "strike": 11.5
     }
    },
-   "seen": "2026-12-04"
+   "seen": "2026-12-07"
   },
   "CEG": {
    "action": "WATCH",
@@ -251,7 +251,7 @@
      "strike": 250.0
     }
    },
-   "seen": "2026-12-04"
+   "seen": "2026-12-07"
   },
   "FNV": {
    "action": "WATCH",
@@ -265,7 +265,7 @@
      "strike": 250.69
     }
    },
-   "seen": "2026-12-04"
+   "seen": "2026-12-07"
   },
   "GLD": {
    "action": "WATCH",
@@ -280,15 +280,15 @@
     },
     "VALUE_CALL": {
      "active": true,
-     "date": "2026-12-04",
-     "em": 33.0551,
-     "expiry": "2026-12-10",
-     "price": 346.91,
+     "date": "2026-12-07",
+     "em": 33.7688,
+     "expiry": "2026-12-14",
+     "price": 345.03,
      "rung": 1,
      "strike": 355.0
     }
    },
-   "seen": "2026-12-04"
+   "seen": "2026-12-07"
   },
   "GOOG": {
    "action": "WATCH",
@@ -311,15 +311,15 @@
     },
     "LEVEL_CALL": {
      "active": true,
-     "date": "2026-11-30",
-     "em": 36.0539,
+     "date": "2026-12-07",
+     "em": 36.3783,
      "level": 301.62,
-     "price": 280.39,
+     "price": 286.71,
      "rung": 1,
-     "strike": 287.5
+     "strike": 290.0
     },
     "LEVEL_PUT": {
-     "active": true,
+     "active": false,
      "date": "2026-11-30",
      "em": 36.0539,
      "level": 272.0,
@@ -336,7 +336,7 @@
      "strike": 284.06
     }
    },
-   "seen": "2026-12-04"
+   "seen": "2026-12-07"
   },
   "HOOD": {
    "action": "WATCH",
@@ -375,7 +375,7 @@
      "strike": 55.0
     }
    },
-   "seen": "2026-12-04"
+   "seen": "2026-12-07"
   },
   "IBIT": {
    "action": "SELL_PUT",
@@ -405,7 +405,7 @@
      "strike": 27.0
     },
     "VALUE_CALL": {
-     "active": true,
+     "active": false,
      "date": "2026-12-04",
      "em": 8.4609,
      "expiry": "2026-12-09",
@@ -414,7 +414,7 @@
      "strike": 29.0
     },
     "VALUE_PUT": {
-     "active": true,
+     "active": false,
      "date": "2026-12-04",
      "em": 8.4609,
      "expiry": "2026-12-09",
@@ -423,7 +423,7 @@
      "strike": 26.0
     }
    },
-   "seen": "2026-12-04"
+   "seen": "2026-12-07"
   },
   "MRVL": {
    "action": "WATCH",
@@ -438,7 +438,7 @@
      "strike": 252.5
     },
     "LEVEL_PUT": {
-     "active": true,
+     "active": false,
      "date": "2026-12-02",
      "em": 34.9624,
      "level": 132.54,
@@ -455,7 +455,7 @@
      "strike": 200.0
     }
    },
-   "seen": "2026-12-04"
+   "seen": "2026-12-07"
   },
   "MSTR": {
    "action": "SELL_PUT",
@@ -503,7 +503,7 @@
      "strike": 65.0
     },
     "VALUE_CALL": {
-     "active": true,
+     "active": false,
      "date": "2026-12-04",
      "em": 28.6351,
      "expiry": "2026-12-11",
@@ -512,7 +512,7 @@
      "strike": 71.0
     },
     "VALUE_PUT": {
-     "active": true,
+     "active": false,
      "date": "2026-12-04",
      "em": 28.6351,
      "expiry": "2026-12-11",
@@ -521,7 +521,7 @@
      "strike": 59.0
     }
    },
-   "seen": "2026-12-04"
+   "seen": "2026-12-07"
   },
   "NVDA": {
    "action": "WATCH",
@@ -543,13 +543,13 @@
      "strike": 214.83
     },
     "LEVEL_PUT": {
-     "active": false,
-     "date": "2026-11-04",
-     "em": 27.9341,
-     "level": 190.01,
-     "price": 204.16,
+     "active": true,
+     "date": "2026-12-07",
+     "em": 29.9991,
+     "level": 124.5,
+     "price": 128.7,
      "rung": 1,
-     "strike": 197.5
+     "strike": 128.0
     },
     "SELL_CALL": {
      "active": false,
@@ -568,7 +568,7 @@
      "strike": 125.0
     }
    },
-   "seen": "2026-12-04"
+   "seen": "2026-12-07"
   },
   "QQQ": {
    "action": "NEUTRAL",
@@ -590,7 +590,7 @@
      "strike": 595.0
     }
    },
-   "seen": "2026-12-04"
+   "seen": "2026-12-07"
   },
   "RGLD": {
    "action": "NO_SHORT",
@@ -609,7 +609,7 @@
      "strike": 33.0
     }
    },
-   "seen": "2026-12-04"
+   "seen": "2026-12-07"
   },
   "SOFI": {
    "action": "NEUTRAL",
@@ -639,9 +639,27 @@
      "price": 14.0201,
      "rung": 1,
      "strike": 14.0
+    },
+    "VALUE_CALL": {
+     "active": true,
+     "date": "2026-12-07",
+     "em": 2.3755,
+     "expiry": "2026-12-18",
+     "price": 12.735,
+     "rung": 1,
+     "strike": 14.0
+    },
+    "VALUE_PUT": {
+     "active": true,
+     "date": "2026-12-07",
+     "em": 2.3755,
+     "expiry": "2026-12-18",
+     "price": 12.735,
+     "rung": 1,
+     "strike": 12.0
     }
    },
-   "seen": "2026-12-04"
+   "seen": "2026-12-07"
   },
   "SPCX": {
    "action": "NEUTRAL",
@@ -656,7 +674,7 @@
      "strike": 141.0
     },
     "LEVEL_PUT": {
-     "active": true,
+     "active": false,
      "date": "2026-12-04",
      "em": 25.0876,
      "level": 120.39,
@@ -671,9 +689,27 @@
      "price": 121.99,
      "rung": 1,
      "strike": 100.0
+    },
+    "VALUE_CALL": {
+     "active": true,
+     "date": "2026-12-07",
+     "em": 26.2362,
+     "expiry": "2026-12-18",
+     "price": 129.25,
+     "rung": 1,
+     "strike": 137.0
+    },
+    "VALUE_PUT": {
+     "active": true,
+     "date": "2026-12-07",
+     "em": 26.2362,
+     "expiry": "2026-12-18",
+     "price": 129.25,
+     "rung": 1,
+     "strike": 120.0
     }
    },
-   "seen": "2026-12-04"
+   "seen": "2026-12-07"
   },
   "SPY": {
    "action": "NEUTRAL",
@@ -695,7 +731,7 @@
      "strike": 670.0
     }
    },
-   "seen": "2026-12-04"
+   "seen": "2026-12-07"
   },
   "TSLA": {
    "action": "WATCH",
@@ -710,21 +746,21 @@
     },
     "LEVEL_CALL": {
      "active": true,
-     "date": "2026-12-04",
-     "em": 66.9239,
-     "level": 414.23,
-     "price": 410.2,
+     "date": "2026-12-07",
+     "em": 64.7044,
+     "level": 384.04,
+     "price": 365.8201,
      "rung": 1,
-     "strike": 412.5
+     "strike": 380.0
     },
     "LEVEL_PUT": {
-     "active": false,
-     "date": "2026-11-26",
-     "em": 73.7785,
-     "level": 368.6,
-     "price": 382.4,
+     "active": true,
+     "date": "2026-12-07",
+     "em": 64.7044,
+     "level": 349.33,
+     "price": 365.8201,
      "rung": 1,
-     "strike": 377.5
+     "strike": 365.0
     },
     "PAIR_CALL": {
      "active": false,
@@ -751,7 +787,7 @@
      "strike": 315.0
     }
    },
-   "seen": "2026-12-04"
+   "seen": "2026-12-07"
   }
  }
 }
