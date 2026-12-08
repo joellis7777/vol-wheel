@@ -722,7 +722,7 @@
      "strike": 14.0
     },
     "VALUE_CALL": {
-     "active": false,
+     "active": true,
      "date": "2026-12-07",
      "em": 2.3755,
      "expiry": "2026-12-18",
@@ -731,7 +731,7 @@
      "strike": 14.0
     },
     "VALUE_PUT": {
-     "active": false,
+     "active": true,
      "date": "2026-12-07",
      "em": 2.3755,
      "expiry": "2026-12-18",
