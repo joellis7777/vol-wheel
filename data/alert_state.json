@@ -1,5 +1,5 @@
 {
- "digest_date": "2026-12-08",
+ "digest_date": "2026-12-09",
  "extended": {
   "AMZN": {
    "dir": "down",
@@ -129,7 +129,7 @@
      "strike": 210.0
     },
     "LEVEL_CALL": {
-     "active": true,
+     "active": false,
      "date": "2026-12-09",
      "em": 31.9696,
      "level": 258.08,
@@ -227,7 +227,7 @@
      "strike": 11.0
     },
     "VALUE_CALL": {
-     "active": true,
+     "active": false,
      "date": "2026-12-07",
      "em": 4.1884,
      "expiry": "2026-12-18",
@@ -236,7 +236,7 @@
      "strike": 13.5
     },
     "VALUE_PUT": {
-     "active": true,
+     "active": false,
      "date": "2026-12-07",
      "em": 4.1884,
      "expiry": "2026-12-18",
@@ -297,7 +297,7 @@
      "strike": 357.21
     },
     "VALUE_CALL": {
-     "active": true,
+     "active": false,
      "date": "2026-12-07",
      "em": 33.7688,
      "expiry": "2026-12-14",
@@ -306,7 +306,7 @@
      "strike": 355.0
     },
     "VALUE_PUT": {
-     "active": true,
+     "active": false,
      "date": "2026-12-07",
      "em": 33.5212,
      "expiry": "2026-12-18",
@@ -722,7 +722,7 @@
      "strike": 14.0
     },
     "VALUE_CALL": {
-     "active": true,
+     "active": false,
      "date": "2026-12-07",
      "em": 2.3755,
      "expiry": "2026-12-18",
@@ -731,7 +731,7 @@
      "strike": 14.0
     },
     "VALUE_PUT": {
-     "active": true,
+     "active": false,
      "date": "2026-12-07",
      "em": 2.3755,
      "expiry": "2026-12-18",
