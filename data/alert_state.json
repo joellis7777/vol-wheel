@@ -616,7 +616,7 @@
    "seen": "2026-12-08"
   },
   "QQQ": {
-   "action": "WATCH",
+   "action": "NEUTRAL",
    "alerts": {
     "SELL_CALL": {
      "active": false,
