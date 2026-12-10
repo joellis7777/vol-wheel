@@ -129,7 +129,7 @@
      "strike": 210.0
     },
     "LEVEL_CALL": {
-     "active": false,
+     "active": true,
      "date": "2026-12-09",
      "em": 31.9696,
      "level": 258.08,
@@ -138,7 +138,7 @@
      "strike": 257.5
     },
     "LEVEL_PUT": {
-     "active": false,
+     "active": true,
      "date": "2026-12-07",
      "em": 31.9461,
      "level": 244.3,
@@ -346,7 +346,7 @@
      "strike": 290.0
     },
     "LEVEL_PUT": {
-     "active": true,
+     "active": false,
      "date": "2026-12-07",
      "em": 36.1457,
      "level": 272.0,
@@ -483,7 +483,7 @@
      "strike": 252.5
     },
     "LEVEL_PUT": {
-     "active": false,
+     "active": true,
      "date": "2026-12-07",
      "em": 39.9909,
      "level": 132.54,
@@ -713,7 +713,7 @@
      "strike": 18.0
     },
     "LEVEL_PUT": {
-     "active": false,
+     "active": true,
      "date": "2026-12-10",
      "em": 2.5554,
      "level": 11.95,
