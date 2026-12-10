@@ -347,12 +347,12 @@
     },
     "LEVEL_PUT": {
      "active": true,
-     "date": "2026-12-07",
-     "em": 36.1457,
-     "level": 272.0,
-     "price": 284.64,
+     "date": "2026-12-10",
+     "em": 35.4804,
+     "level": 260.69,
+     "price": 271.11,
      "rung": 1,
-     "strike": 282.5
+     "strike": 270.0
     },
     "SELL_PUT": {
      "active": false,
@@ -377,13 +377,13 @@
      "strike": 96.385
     },
     "LEVEL_PUT": {
-     "active": false,
-     "date": "2026-11-09",
-     "em": 19.8014,
-     "level": 83.68,
-     "price": 84.861,
+     "active": true,
+     "date": "2026-12-10",
+     "em": 16.8145,
+     "level": 61.26,
+     "price": 70.45,
      "rung": 1,
-     "strike": 84.0
+     "strike": 62.0
     },
     "SELL_CALL": {
      "active": false,
@@ -772,7 +772,7 @@
      "strike": 100.0
     },
     "VALUE_CALL": {
-     "active": false,
+     "active": true,
      "date": "2026-12-10",
      "em": 26.9399,
      "expiry": "2026-12-16",
@@ -781,7 +781,7 @@
      "strike": 145.0
     },
     "VALUE_PUT": {
-     "active": false,
+     "active": true,
      "date": "2026-12-10",
      "em": 26.9399,
      "expiry": "2026-12-16",
