@@ -81,9 +81,9 @@
   "btc": 0.0,
   "core": {
    "GLD": {
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "gstep": 2,
-    "step": 1
+    "step": 2
    },
    "IBIT": {
     "date": "2026-11-23",
@@ -129,7 +129,7 @@
      "strike": 210.0
     },
     "LEVEL_CALL": {
-     "active": true,
+     "active": false,
      "date": "2026-12-09",
      "em": 31.9696,
      "level": 258.08,
@@ -156,7 +156,7 @@
      "strike": 262.5
     },
     "VALUE_PUT": {
-     "active": false,
+     "active": true,
      "date": "2026-12-10",
      "em": 32.5055,
      "expiry": "2026-12-18",
@@ -165,7 +165,7 @@
      "strike": 247.5
     }
    },
-   "seen": "2026-12-10"
+   "seen": "2026-12-11"
   },
   "ASST": {
    "action": "WATCH",
@@ -180,7 +180,7 @@
      "strike": 22.5
     }
    },
-   "seen": "2026-12-10"
+   "seen": "2026-12-11"
   },
   "BMNR": {
    "action": "WATCH",
@@ -245,7 +245,7 @@
      "strike": 11.0
     }
    },
-   "seen": "2026-12-10"
+   "seen": "2026-12-11"
   },
   "CEG": {
    "action": "WATCH",
@@ -269,7 +269,7 @@
      "strike": 250.0
     }
    },
-   "seen": "2026-12-10"
+   "seen": "2026-12-11"
   },
   "FNV": {
    "action": "WATCH",
@@ -283,7 +283,7 @@
      "strike": 250.69
     }
    },
-   "seen": "2026-12-10"
+   "seen": "2026-12-11"
   },
   "GLD": {
    "action": "WATCH",
@@ -315,7 +315,7 @@
      "strike": 337.0
     }
    },
-   "seen": "2026-12-10"
+   "seen": "2026-12-11"
   },
   "GOOG": {
    "action": "WATCH",
@@ -346,7 +346,7 @@
      "strike": 290.0
     },
     "LEVEL_PUT": {
-     "active": true,
+     "active": false,
      "date": "2026-12-10",
      "em": 35.4804,
      "level": 260.69,
@@ -363,7 +363,7 @@
      "strike": 284.06
     }
    },
-   "seen": "2026-12-10"
+   "seen": "2026-12-11"
   },
   "HOOD": {
    "action": "WATCH",
@@ -377,7 +377,7 @@
      "strike": 96.385
     },
     "LEVEL_PUT": {
-     "active": true,
+     "active": false,
      "date": "2026-12-10",
      "em": 16.8145,
      "level": 61.26,
@@ -420,7 +420,7 @@
      "strike": 65.0
     }
    },
-   "seen": "2026-12-10"
+   "seen": "2026-12-11"
   },
   "IBIT": {
    "action": "WATCH",
@@ -450,25 +450,25 @@
      "strike": 25.0
     },
     "VALUE_CALL": {
-     "active": false,
-     "date": "2026-12-08",
-     "em": 6.888,
-     "expiry": "2027-01-08",
-     "price": 26.535,
+     "active": true,
+     "date": "2026-12-11",
+     "em": 6.3448,
+     "expiry": "2026-12-16",
+     "price": 26.38,
      "rung": 1,
-     "strike": 29.5
+     "strike": 27.5
     },
     "VALUE_PUT": {
-     "active": false,
-     "date": "2026-12-08",
-     "em": 6.888,
-     "expiry": "2027-01-08",
-     "price": 26.535,
+     "active": true,
+     "date": "2026-12-11",
+     "em": 6.3448,
+     "expiry": "2026-12-16",
+     "price": 26.38,
      "rung": 1,
-     "strike": 25.0
+     "strike": 25.5
     }
    },
-   "seen": "2026-12-10"
+   "seen": "2026-12-11"
   },
   "MRVL": {
    "action": "WATCH",
@@ -483,7 +483,7 @@
      "strike": 252.5
     },
     "LEVEL_PUT": {
-     "active": true,
+     "active": false,
      "date": "2026-12-07",
      "em": 39.9909,
      "level": 132.54,
@@ -500,7 +500,7 @@
      "strike": 200.0
     }
    },
-   "seen": "2026-12-10"
+   "seen": "2026-12-11"
   },
   "MSTR": {
    "action": "WATCH",
@@ -566,7 +566,7 @@
      "strike": 59.0
     }
    },
-   "seen": "2026-12-10"
+   "seen": "2026-12-11"
   },
   "NVDA": {
    "action": "WATCH",
@@ -613,7 +613,7 @@
      "strike": 125.0
     }
    },
-   "seen": "2026-12-10"
+   "seen": "2026-12-11"
   },
   "QQQ": {
    "action": "WATCH",
@@ -653,7 +653,7 @@
      "strike": 637.0
     }
    },
-   "seen": "2026-12-10"
+   "seen": "2026-12-11"
   },
   "RGLD": {
    "action": "NO_SHORT",
@@ -690,7 +690,7 @@
      "strike": 39.5
     }
    },
-   "seen": "2026-12-10"
+   "seen": "2026-12-11"
   },
   "SOFI": {
    "action": "NEUTRAL",
@@ -722,7 +722,7 @@
      "strike": 12.5
     },
     "VALUE_CALL": {
-     "active": false,
+     "active": true,
      "date": "2026-12-10",
      "em": 2.5554,
      "expiry": "2026-12-18",
@@ -731,7 +731,7 @@
      "strike": 14.0
     },
     "VALUE_PUT": {
-     "active": false,
+     "active": true,
      "date": "2026-12-10",
      "em": 2.5554,
      "expiry": "2026-12-18",
@@ -740,13 +740,13 @@
      "strike": 12.5
     }
    },
-   "seen": "2026-12-10"
+   "seen": "2026-12-11"
   },
   "SPCX": {
    "action": "NEUTRAL",
    "alerts": {
     "LEVEL_CALL": {
-     "active": true,
+     "active": false,
      "date": "2026-12-08",
      "em": 26.737,
      "level": 147.6,
@@ -772,7 +772,7 @@
      "strike": 100.0
     },
     "VALUE_CALL": {
-     "active": false,
+     "active": true,
      "date": "2026-12-10",
      "em": 26.9399,
      "expiry": "2026-12-16",
@@ -781,7 +781,7 @@
      "strike": 145.0
     },
     "VALUE_PUT": {
-     "active": false,
+     "active": true,
      "date": "2026-12-10",
      "em": 26.9399,
      "expiry": "2026-12-16",
@@ -790,7 +790,7 @@
      "strike": 134.0
     }
    },
-   "seen": "2026-12-10"
+   "seen": "2026-12-11"
   },
   "SPY": {
    "action": "WATCH",
@@ -812,7 +812,7 @@
      "strike": 670.0
     }
    },
-   "seen": "2026-12-10"
+   "seen": "2026-12-11"
   },
   "TSLA": {
    "action": "WATCH",
@@ -835,7 +835,7 @@
      "strike": 380.0
     },
     "LEVEL_PUT": {
-     "active": true,
+     "active": false,
      "date": "2026-12-10",
      "em": 59.14,
      "level": 349.33,
@@ -868,7 +868,7 @@
      "strike": 315.0
     }
    },
-   "seen": "2026-12-10"
+   "seen": "2026-12-11"
   }
  }
 }
