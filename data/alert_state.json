@@ -588,7 +588,7 @@
      "strike": 214.83
     },
     "LEVEL_PUT": {
-     "active": true,
+     "active": false,
      "date": "2026-12-07",
      "em": 29.9991,
      "level": 124.5,
