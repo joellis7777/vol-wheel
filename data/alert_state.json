@@ -693,7 +693,7 @@
    "seen": "2026-12-11"
   },
   "SOFI": {
-   "action": "WATCH",
+   "action": "NEUTRAL",
    "alerts": {
     "EARNINGS_PLAY": {
      "active": false,
@@ -755,7 +755,7 @@
      "strike": 141.0
     },
     "LEVEL_PUT": {
-     "active": true,
+     "active": false,
      "date": "2026-12-11",
      "em": 26.887,
      "level": 140.66,
