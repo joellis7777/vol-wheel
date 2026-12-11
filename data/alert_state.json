@@ -616,7 +616,7 @@
    "seen": "2026-12-10"
   },
   "QQQ": {
-   "action": "NEUTRAL",
+   "action": "WATCH",
    "alerts": {
     "SELL_CALL": {
      "active": false,
@@ -793,7 +793,7 @@
    "seen": "2026-12-10"
   },
   "SPY": {
-   "action": "NEUTRAL",
+   "action": "WATCH",
    "alerts": {
     "SELL_CALL": {
      "active": false,
@@ -835,7 +835,7 @@
      "strike": 380.0
     },
     "LEVEL_PUT": {
-     "active": false,
+     "active": true,
      "date": "2026-12-10",
      "em": 59.14,
      "level": 349.33,
