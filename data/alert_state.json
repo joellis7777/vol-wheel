@@ -746,7 +746,7 @@
    "action": "NEUTRAL",
    "alerts": {
     "LEVEL_CALL": {
-     "active": false,
+     "active": true,
      "date": "2026-12-14",
      "em": 26.9571,
      "level": 147.6,
