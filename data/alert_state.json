@@ -129,13 +129,13 @@
      "strike": 210.0
     },
     "LEVEL_CALL": {
-     "active": false,
-     "date": "2026-12-09",
-     "em": 31.9696,
+     "active": true,
+     "date": "2026-12-14",
+     "em": 30.9701,
      "level": 258.08,
-     "price": 256.03,
+     "price": 254.4,
      "rung": 1,
-     "strike": 257.5
+     "strike": 255.0
     },
     "LEVEL_PUT": {
      "active": true,
@@ -346,7 +346,7 @@
      "strike": 290.0
     },
     "LEVEL_PUT": {
-     "active": false,
+     "active": true,
      "date": "2026-12-10",
      "em": 35.4804,
      "level": 260.69,
@@ -377,7 +377,7 @@
      "strike": 96.385
     },
     "LEVEL_PUT": {
-     "active": false,
+     "active": true,
      "date": "2026-12-10",
      "em": 16.8145,
      "level": 61.26,
@@ -693,7 +693,7 @@
    "seen": "2026-12-14"
   },
   "SOFI": {
-   "action": "NEUTRAL",
+   "action": "WATCH",
    "alerts": {
     "EARNINGS_PLAY": {
      "active": false,
@@ -835,13 +835,13 @@
      "strike": 370.0
     },
     "LEVEL_PUT": {
-     "active": false,
-     "date": "2026-12-11",
-     "em": 58.8745,
-     "level": 344.33,
-     "price": 345.685,
+     "active": true,
+     "date": "2026-12-14",
+     "em": 62.2066,
+     "level": 349.33,
+     "price": 368.195,
      "rung": 1,
-     "strike": 345.0
+     "strike": 365.0
     },
     "PAIR_CALL": {
      "active": false,
