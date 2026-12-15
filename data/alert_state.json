@@ -1,5 +1,5 @@
 {
- "digest_date": "2026-12-14",
+ "digest_date": "2026-12-15",
  "extended": {
   "AMZN": {
    "dir": "down",
@@ -147,7 +147,7 @@
      "strike": 245.0
     },
     "VALUE_CALL": {
-     "active": true,
+     "active": false,
      "date": "2026-12-15",
      "em": 32.1031,
      "expiry": "2026-12-21",
@@ -346,7 +346,7 @@
      "strike": 290.0
     },
     "LEVEL_PUT": {
-     "active": false,
+     "active": true,
      "date": "2026-12-15",
      "em": 35.0391,
      "level": 260.69,
@@ -731,11 +731,11 @@
      "strike": 12.0
     },
     "VALUE_CALL": {
-     "active": false,
-     "date": "2026-12-10",
-     "em": 2.5554,
-     "expiry": "2026-12-18",
-     "price": 13.43,
+     "active": true,
+     "date": "2026-12-15",
+     "em": 2.3232,
+     "expiry": "2027-01-22",
+     "price": 12.245,
      "rung": 1,
      "strike": 14.0
     },
@@ -755,7 +755,7 @@
    "action": "NEUTRAL",
    "alerts": {
     "LEVEL_CALL": {
-     "active": true,
+     "active": false,
      "date": "2026-12-15",
      "em": 25.5588,
      "level": 149.8,
