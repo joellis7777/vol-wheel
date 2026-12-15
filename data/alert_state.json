@@ -129,7 +129,7 @@
      "strike": 210.0
     },
     "LEVEL_CALL": {
-     "active": false,
+     "active": true,
      "date": "2026-12-14",
      "em": 30.9701,
      "level": 258.08,
@@ -260,8 +260,8 @@
      "strike": 280.0
     },
     "LEVEL_PUT": {
-     "active": false,
-     "date": "2026-12-10",
+     "active": true,
+     "date": "2026-12-15",
      "em": 42.3759,
      "level": 247.2,
      "price": 251.42,
@@ -346,13 +346,13 @@
      "strike": 290.0
     },
     "LEVEL_PUT": {
-     "active": false,
-     "date": "2026-12-10",
-     "em": 35.4804,
+     "active": true,
+     "date": "2026-12-15",
+     "em": 35.0391,
      "level": 260.69,
-     "price": 271.11,
+     "price": 265.48,
      "rung": 1,
-     "strike": 270.0
+     "strike": 265.0
     },
     "SELL_PUT": {
      "active": false,
@@ -377,13 +377,13 @@
      "strike": 96.385
     },
     "LEVEL_PUT": {
-     "active": false,
-     "date": "2026-12-10",
-     "em": 16.8145,
+     "active": true,
+     "date": "2026-12-15",
+     "em": 16.2051,
      "level": 61.26,
-     "price": 70.45,
+     "price": 67.41,
      "rung": 1,
-     "strike": 62.0
+     "strike": 64.0
     },
     "SELL_CALL": {
      "active": false,
@@ -450,22 +450,22 @@
      "strike": 25.0
     },
     "VALUE_CALL": {
-     "active": false,
-     "date": "2026-12-11",
-     "em": 6.3448,
-     "expiry": "2026-12-16",
-     "price": 26.38,
+     "active": true,
+     "date": "2026-12-15",
+     "em": 5.9628,
+     "expiry": "2026-12-21",
+     "price": 25.525,
      "rung": 1,
-     "strike": 27.5
+     "strike": 26.5
     },
     "VALUE_PUT": {
-     "active": false,
-     "date": "2026-12-11",
-     "em": 6.3448,
-     "expiry": "2026-12-16",
-     "price": 26.38,
+     "active": true,
+     "date": "2026-12-15",
+     "em": 5.9628,
+     "expiry": "2026-12-21",
+     "price": 25.525,
      "rung": 1,
-     "strike": 25.5
+     "strike": 24.5
     }
    },
    "seen": "2026-12-15"
@@ -713,13 +713,13 @@
      "strike": 18.0
     },
     "LEVEL_PUT": {
-     "active": false,
-     "date": "2026-12-10",
-     "em": 2.5554,
+     "active": true,
+     "date": "2026-12-15",
+     "em": 2.3283,
      "level": 11.95,
-     "price": 13.43,
+     "price": 12.435,
      "rung": 1,
-     "strike": 12.5
+     "strike": 12.0
     },
     "VALUE_CALL": {
      "active": false,
