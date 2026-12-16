@@ -147,7 +147,7 @@
      "strike": 245.0
     },
     "VALUE_CALL": {
-     "active": true,
+     "active": false,
      "date": "2026-12-15",
      "em": 32.1031,
      "expiry": "2026-12-21",
@@ -156,7 +156,7 @@
      "strike": 260.0
     },
     "VALUE_PUT": {
-     "active": true,
+     "active": false,
      "date": "2026-12-15",
      "em": 32.1823,
      "expiry": "2026-12-21",
@@ -165,7 +165,7 @@
      "strike": 245.0
     }
    },
-   "seen": "2026-12-15"
+   "seen": "2026-12-16"
   },
   "ASST": {
    "action": "WATCH",
@@ -180,7 +180,7 @@
      "strike": 22.5
     }
    },
-   "seen": "2026-12-15"
+   "seen": "2026-12-16"
   },
   "BMNR": {
    "action": "WATCH",
@@ -227,13 +227,13 @@
      "strike": 11.0
     },
     "VALUE_CALL": {
-     "active": false,
-     "date": "2026-12-07",
-     "em": 4.1884,
-     "expiry": "2026-12-18",
-     "price": 12.115,
+     "active": true,
+     "date": "2026-12-16",
+     "em": 3.4238,
+     "expiry": "2026-12-24",
+     "price": 10.605,
      "rung": 1,
-     "strike": 13.5
+     "strike": 13.0
     },
     "VALUE_PUT": {
      "active": false,
@@ -245,7 +245,7 @@
      "strike": 11.0
     }
    },
-   "seen": "2026-12-15"
+   "seen": "2026-12-16"
   },
   "CEG": {
    "action": "WATCH",
@@ -269,7 +269,7 @@
      "strike": 250.0
     }
    },
-   "seen": "2026-12-15"
+   "seen": "2026-12-16"
   },
   "FNV": {
    "action": "WATCH",
@@ -283,7 +283,7 @@
      "strike": 250.69
     }
    },
-   "seen": "2026-12-15"
+   "seen": "2026-12-16"
   },
   "GLD": {
    "action": "WATCH",
@@ -315,7 +315,7 @@
      "strike": 337.0
     }
    },
-   "seen": "2026-12-15"
+   "seen": "2026-12-16"
   },
   "GOOG": {
    "action": "WATCH",
@@ -363,7 +363,7 @@
      "strike": 284.06
     }
    },
-   "seen": "2026-12-15"
+   "seen": "2026-12-16"
   },
   "HOOD": {
    "action": "WATCH",
@@ -386,7 +386,7 @@
      "strike": 73.0
     },
     "LEVEL_PUT": {
-     "active": true,
+     "active": false,
      "date": "2026-12-15",
      "em": 16.2051,
      "level": 61.26,
@@ -429,7 +429,7 @@
      "strike": 65.0
     }
    },
-   "seen": "2026-12-15"
+   "seen": "2026-12-16"
   },
   "IBIT": {
    "action": "WATCH",
@@ -477,7 +477,7 @@
      "strike": 24.5
     }
    },
-   "seen": "2026-12-15"
+   "seen": "2026-12-16"
   },
   "MRVL": {
    "action": "WATCH",
@@ -492,7 +492,7 @@
      "strike": 252.5
     },
     "LEVEL_PUT": {
-     "active": true,
+     "active": false,
      "date": "2026-12-14",
      "em": 41.4806,
      "level": 132.54,
@@ -509,7 +509,7 @@
      "strike": 200.0
     }
    },
-   "seen": "2026-12-15"
+   "seen": "2026-12-16"
   },
   "MSTR": {
    "action": "WATCH",
@@ -575,7 +575,7 @@
      "strike": 59.0
     }
    },
-   "seen": "2026-12-15"
+   "seen": "2026-12-16"
   },
   "NVDA": {
    "action": "WATCH",
@@ -622,7 +622,7 @@
      "strike": 125.0
     }
    },
-   "seen": "2026-12-15"
+   "seen": "2026-12-16"
   },
   "QQQ": {
    "action": "WATCH",
@@ -662,7 +662,7 @@
      "strike": 637.0
     }
    },
-   "seen": "2026-12-15"
+   "seen": "2026-12-16"
   },
   "RGLD": {
    "action": "NO_SHORT",
@@ -699,7 +699,7 @@
      "strike": 39.5
     }
    },
-   "seen": "2026-12-15"
+   "seen": "2026-12-16"
   },
   "SOFI": {
    "action": "NEUTRAL",
@@ -749,7 +749,7 @@
      "strike": 12.5
     }
    },
-   "seen": "2026-12-15"
+   "seen": "2026-12-16"
   },
   "SPCX": {
    "action": "NEUTRAL",
@@ -765,12 +765,12 @@
     },
     "LEVEL_PUT": {
      "active": true,
-     "date": "2026-12-11",
-     "em": 26.887,
+     "date": "2026-12-16",
+     "em": 25.8256,
      "level": 140.66,
-     "price": 141.77,
+     "price": 150.08,
      "rung": 1,
-     "strike": 141.0
+     "strike": 147.0
     },
     "SELL_PUT": {
      "active": false,
@@ -799,7 +799,7 @@
      "strike": 143.0
     }
    },
-   "seen": "2026-12-15"
+   "seen": "2026-12-16"
   },
   "SPY": {
    "action": "WATCH",
@@ -821,7 +821,7 @@
      "strike": 670.0
     }
    },
-   "seen": "2026-12-15"
+   "seen": "2026-12-16"
   },
   "TSLA": {
    "action": "WATCH",
@@ -877,7 +877,7 @@
      "strike": 315.0
     }
    },
-   "seen": "2026-12-15"
+   "seen": "2026-12-16"
   }
  }
 }
