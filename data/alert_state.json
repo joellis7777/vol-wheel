@@ -755,13 +755,13 @@
    "action": "NEUTRAL",
    "alerts": {
     "LEVEL_CALL": {
-     "active": false,
-     "date": "2026-12-15",
-     "em": 25.5588,
-     "level": 149.8,
-     "price": 147.6501,
+     "active": true,
+     "date": "2026-12-16",
+     "em": 25.9862,
+     "level": 147.6,
+     "price": 144.67,
      "rung": 1,
-     "strike": 148.0
+     "strike": 145.0
     },
     "LEVEL_PUT": {
      "active": true,
