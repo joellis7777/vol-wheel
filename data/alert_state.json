@@ -138,7 +138,7 @@
      "strike": 260.0
     },
     "LEVEL_PUT": {
-     "active": false,
+     "active": true,
      "date": "2026-12-14",
      "em": 31.6884,
      "level": 244.3,
@@ -781,7 +781,7 @@
      "strike": 100.0
     },
     "VALUE_CALL": {
-     "active": false,
+     "active": true,
      "date": "2026-12-15",
      "em": 25.5588,
      "expiry": "2026-12-24",
@@ -790,7 +790,7 @@
      "strike": 155.0
     },
     "VALUE_PUT": {
-     "active": false,
+     "active": true,
      "date": "2026-12-15",
      "em": 25.5588,
      "expiry": "2026-12-24",
