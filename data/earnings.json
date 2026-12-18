@@ -1,6 +1,6 @@
 {
  "AMZN": {
-  "fetched": "2026-12-17",
+  "fetched": "2026-12-18",
   "last": {
    "date": "2026-10-29",
    "estimated": true,
@@ -11,12 +11,12 @@
   "next": {
    "date": "2027-02-04",
    "estimated": true,
-   "source": "nasdaq",
+   "source": "yfinance",
    "timing": null
   }
  },
  "ASST": {
-  "fetched": "2026-12-17",
+  "fetched": "2026-12-18",
   "last": {
    "date": "2026-11-09",
    "estimated": true,
@@ -25,24 +25,24 @@
    "timing": null
   },
   "next": {
-   "date": "2027-02-05",
+   "date": "2027-03-18",
    "estimated": true,
-   "source": "nasdaq",
+   "source": "yfinance",
    "timing": null
   }
  },
  "BMNR": {
-  "fetched": "2026-12-17",
-  "implied_move": 0.13946932848852892,
+  "fetched": "2026-12-18",
+  "implied_move": 0.14085548554536037,
   "next": {
    "date": "2027-01-12",
    "estimated": true,
-   "source": "nasdaq",
+   "source": "yfinance",
    "timing": null
   }
  },
  "CEG": {
-  "fetched": "2026-12-17",
+  "fetched": "2026-12-18",
   "last": {
    "date": "2026-11-09",
    "estimated": true,
@@ -58,7 +58,7 @@
   }
  },
  "FNV": {
-  "fetched": "2026-12-17",
+  "fetched": "2026-12-18",
   "last": {
    "date": "2026-11-11",
    "estimated": true,
@@ -74,7 +74,7 @@
   }
  },
  "GOOG": {
-  "fetched": "2026-12-17",
+  "fetched": "2026-12-18",
   "last": {
    "date": "2026-10-28",
    "estimated": true,
@@ -85,12 +85,12 @@
   "next": {
    "date": "2027-02-03",
    "estimated": true,
-   "source": "nasdaq",
+   "source": "yfinance",
    "timing": null
   }
  },
  "HOOD": {
-  "fetched": "2026-12-17",
+  "fetched": "2026-12-18",
   "last": {
    "date": "2026-10-27",
    "estimated": true,
@@ -99,14 +99,14 @@
    "timing": null
   },
   "next": {
-   "date": "2027-02-09",
+   "date": "2027-02-10",
    "estimated": true,
-   "source": "nasdaq",
+   "source": "yfinance",
    "timing": null
   }
  },
  "MRVL": {
-  "fetched": "2026-12-17",
+  "fetched": "2026-12-18",
   "last": {
    "date": "2026-12-01",
    "estimated": true,
@@ -122,7 +122,7 @@
   }
  },
  "MSTR": {
-  "fetched": "2026-12-17",
+  "fetched": "2026-12-18",
   "last": {
    "date": "2026-10-29",
    "estimated": true,
@@ -133,12 +133,12 @@
   "next": {
    "date": "2027-02-04",
    "estimated": true,
-   "source": "nasdaq",
+   "source": "yfinance",
    "timing": null
   }
  },
  "NVDA": {
-  "fetched": "2026-12-17",
+  "fetched": "2026-12-18",
   "last": {
    "date": "2026-11-17",
    "estimated": true,
@@ -164,7 +164,7 @@
   }
  },
  "SOFI": {
-  "fetched": "2026-12-17",
+  "fetched": "2026-12-18",
   "last": {
    "date": "2026-10-27",
    "estimated": true,
@@ -175,21 +175,21 @@
   "next": {
    "date": "2027-01-29",
    "estimated": true,
-   "source": "nasdaq",
+   "source": "yfinance",
    "timing": null
   }
  },
  "SPCX": {
-  "fetched": "2026-12-17",
+  "fetched": "2026-12-18",
   "next": {
-   "date": "2027-01-19",
+   "date": "2027-02-09",
    "estimated": true,
-   "source": "nasdaq",
+   "source": "yfinance",
    "timing": null
   }
  },
  "TSLA": {
-  "fetched": "2026-12-17",
+  "fetched": "2026-12-18",
   "last": {
    "date": "2026-10-21",
    "estimated": true,
@@ -200,7 +200,7 @@
   "next": {
    "date": "2027-01-27",
    "estimated": true,
-   "source": "nasdaq",
+   "source": "yfinance",
    "timing": null
   }
  }
