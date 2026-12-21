@@ -459,20 +459,20 @@
      "strike": 25.0
     },
     "VALUE_CALL": {
-     "active": false,
-     "date": "2026-12-18",
-     "em": 6.2893,
-     "expiry": "2026-12-24",
-     "price": 25.04,
+     "active": true,
+     "date": "2026-12-21",
+     "em": 6.1951,
+     "expiry": "2027-01-22",
+     "price": 25.555,
      "rung": 1,
-     "strike": 26.5
+     "strike": 28.0
     },
     "VALUE_PUT": {
-     "active": false,
-     "date": "2026-12-18",
-     "em": 6.2893,
-     "expiry": "2026-12-24",
-     "price": 25.04,
+     "active": true,
+     "date": "2026-12-21",
+     "em": 6.1951,
+     "expiry": "2027-01-22",
+     "price": 25.555,
      "rung": 1,
      "strike": 24.0
     }
