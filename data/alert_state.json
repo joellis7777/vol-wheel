@@ -113,7 +113,7 @@
    "NVDA": "EXIT_IF_HELD",
    "PLTR": "ENTRY_OK",
    "SLV": "EXIT_IF_HELD",
-   "TSLA": "EXIT_IF_HELD"
+   "TSLA": "WAIT"
   }
  },
  "tickers": {
@@ -129,13 +129,13 @@
      "strike": 210.0
     },
     "LEVEL_CALL": {
-     "active": false,
-     "date": "2026-12-18",
-     "em": 28.6826,
-     "level": 267.56,
-     "price": 265.54,
+     "active": true,
+     "date": "2026-12-21",
+     "em": 28.009,
+     "level": 275.34,
+     "price": 268.675,
      "rung": 1,
-     "strike": 267.5
+     "strike": 270.0
     },
     "LEVEL_PUT": {
      "active": false,
@@ -165,7 +165,7 @@
      "strike": 245.0
     }
    },
-   "seen": "2026-12-18"
+   "seen": "2026-12-21"
   },
   "ASST": {
    "action": "WATCH",
@@ -180,7 +180,7 @@
      "strike": 22.5
     }
    },
-   "seen": "2026-12-18"
+   "seen": "2026-12-21"
   },
   "BMNR": {
    "action": "WATCH",
@@ -245,7 +245,7 @@
      "strike": 9.5
     }
    },
-   "seen": "2026-12-18"
+   "seen": "2026-12-21"
   },
   "CEG": {
    "action": "WATCH",
@@ -269,7 +269,7 @@
      "strike": 250.0
     }
    },
-   "seen": "2026-12-18"
+   "seen": "2026-12-21"
   },
   "FNV": {
    "action": "WATCH",
@@ -283,7 +283,7 @@
      "strike": 250.69
     }
    },
-   "seen": "2026-12-18"
+   "seen": "2026-12-21"
   },
   "GLD": {
    "action": "WATCH",
@@ -315,7 +315,7 @@
      "strike": 337.0
     }
    },
-   "seen": "2026-12-18"
+   "seen": "2026-12-21"
   },
   "GOOG": {
    "action": "WATCH",
@@ -337,16 +337,16 @@
      "strike": 336.945
     },
     "LEVEL_CALL": {
-     "active": false,
-     "date": "2026-12-07",
-     "em": 36.3783,
-     "level": 301.62,
-     "price": 286.71,
+     "active": true,
+     "date": "2026-12-21",
+     "em": 33.021,
+     "level": 298.15,
+     "price": 291.98,
      "rung": 1,
-     "strike": 290.0
+     "strike": 292.5
     },
     "LEVEL_PUT": {
-     "active": true,
+     "active": false,
      "date": "2026-12-17",
      "em": 34.5842,
      "level": 272.0,
@@ -363,7 +363,7 @@
      "strike": 284.06
     }
    },
-   "seen": "2026-12-18"
+   "seen": "2026-12-21"
   },
   "HOOD": {
    "action": "WATCH",
@@ -378,12 +378,12 @@
     },
     "LEVEL_CALL": {
      "active": true,
-     "date": "2026-12-15",
-     "em": 16.0542,
+     "date": "2026-12-21",
+     "em": 16.0707,
      "level": 75.87,
-     "price": 66.45,
+     "price": 74.56,
      "rung": 1,
-     "strike": 73.0
+     "strike": 75.0
     },
     "LEVEL_PUT": {
      "active": false,
@@ -429,7 +429,7 @@
      "strike": 65.0
     }
    },
-   "seen": "2026-12-18"
+   "seen": "2026-12-21"
   },
   "IBIT": {
    "action": "WATCH",
@@ -477,7 +477,7 @@
      "strike": 24.0
     }
    },
-   "seen": "2026-12-18"
+   "seen": "2026-12-21"
   },
   "MRVL": {
    "action": "WATCH",
@@ -509,7 +509,7 @@
      "strike": 200.0
     }
    },
-   "seen": "2026-12-18"
+   "seen": "2026-12-21"
   },
   "MSTR": {
    "action": "WATCH",
@@ -575,7 +575,7 @@
      "strike": 59.0
     }
    },
-   "seen": "2026-12-18"
+   "seen": "2026-12-21"
   },
   "NVDA": {
    "action": "WATCH",
@@ -622,7 +622,7 @@
      "strike": 125.0
     }
    },
-   "seen": "2026-12-18"
+   "seen": "2026-12-21"
   },
   "QQQ": {
    "action": "NO_SHORT",
@@ -662,7 +662,7 @@
      "strike": 637.0
     }
    },
-   "seen": "2026-12-18"
+   "seen": "2026-12-21"
   },
   "RGLD": {
    "action": "NO_SHORT",
@@ -699,10 +699,10 @@
      "strike": 39.5
     }
    },
-   "seen": "2026-12-18"
+   "seen": "2026-12-21"
   },
   "SOFI": {
-   "action": "WATCH",
+   "action": "NEUTRAL",
    "alerts": {
     "EARNINGS_PLAY": {
      "active": false,
@@ -722,7 +722,7 @@
      "strike": 18.0
     },
     "LEVEL_PUT": {
-     "active": true,
+     "active": false,
      "date": "2026-12-15",
      "em": 2.3283,
      "level": 11.95,
@@ -749,10 +749,10 @@
      "strike": 12.5
     }
    },
-   "seen": "2026-12-18"
+   "seen": "2026-12-21"
   },
   "SPCX": {
-   "action": "NEUTRAL",
+   "action": "NO_SHORT",
    "alerts": {
     "LEVEL_CALL": {
      "active": false,
@@ -799,7 +799,7 @@
      "strike": 145.0
     }
    },
-   "seen": "2026-12-18"
+   "seen": "2026-12-21"
   },
   "SPY": {
    "action": "NO_SHORT",
@@ -821,7 +821,7 @@
      "strike": 670.0
     }
    },
-   "seen": "2026-12-18"
+   "seen": "2026-12-21"
   },
   "TSLA": {
    "action": "WATCH",
@@ -877,7 +877,7 @@
      "strike": 315.0
     }
    },
-   "seen": "2026-12-18"
+   "seen": "2026-12-21"
   }
  }
 }
