@@ -5,7 +5,7 @@ backtests come in; each change is dated in the log at the bottom. Percentages ar
 (IRA + taxable together); no balances or positions belong here (public repo). Evidence lives in CLAUDE.md
 ("Open strategy items") and `docs/backtest/report.md`; source notes in the private research folder.
 
-Last updated: 2026-10-28.
+Last updated: 2026-12-22.
 
 ## The one-paragraph version
 
@@ -100,6 +100,10 @@ LEAP sleeve start at $150k. Not IBIT-only: the rotation between the four assets 
 - Wheeling TQQQ (or any daily-reset leveraged ETF) instead of QQQ: ~3x the premium for ~3x the risk (same IV/HV
   ratio), Sharpe no better, −58 to −68% drawdowns from 2010; a 3x QQQ from the 2000 peak lost 99.98% and never
   recovered. Bitcoin already supplies the core's volatility, with its own return instead of a decay mechanic.
+- Long-dated naked ("portfolio-secured") puts sold at dips on a fully invested account: leverage with the same
+  Sharpe. QQQ 2007→ 19.2% / −63.5% vs held 15.6% / −53.4%; 1999→ 9.5% / −93% vs 10.4% / −83%. Plain leverage with
+  the same timing returned about as much with less drawdown, because a short put's exposure grows as the market
+  falls. Not allowed in the Schwab IRA anyway.
 - EARNINGS_PLAY: no support from tastylive's earnings study or our data; keep earnings mode (avoid).
 
 ## Stock picker (proposed design, not built)
@@ -140,6 +144,18 @@ people and theses (Jordi Visser, Jordan's research); the system handles entries,
 
 ## Change log
 
+- 2026-12-22 (fix): bitcoin's scale-out on the dashboard now measures from its true 3-year low, as backtested; it had been using ~2.1
+  years because bitcoin trades 7 days a week. No change to the rule or to today's target; the first trim moves from bitcoin ~$86k to ~$79k.
+- 2026-12-22 (later): managed S&P futures sleeve tested next to the live core under IRA margin rules. It raised return and risk
+  together; investing more of the core's idle cash did better at the same volatility (steady core: 20.8% / −20% vs 19.8% / −21%). It
+  only wins if bitcoin and gold do much worse than they did. No change to the build; no reason to reopen futures in the IRA.
+- 2026-12-22: levered S&P futures vs high-beta names (Jordan). Beats a high-beta basket at the same volatility, ties MSTR. Constant
+  1.5x is −72% / 13 years to recover from 2000; a volatility target plus the falling-200-day cut (0.5–2x) made 14.4% / −35% from 1990 vs
+  10.4% / −56% unlevered. Tax takes most of that in a taxable account, so it only clearly pays in an IRA, where futures are currently
+  ruled out. No change to the build until Jordan decides.
+- 2026-12-17: long-dated "portfolio-secured" puts at dips tested (InvestingWithBrandon video, Jordan): ~2-year ATM
+  index puts sold at a 10% drawdown, premium into shares. Leverage with an unchanged Sharpe and worse tails than plain
+  leverage at the same timing (QQQ 1999→ −93%). Added to "What not to do"; no change to the build.
 - 2026-12-06 (later): value scan across expiries (Jordan): the scanner flags options priced ≥ 1.2x a 5/20/60-day
   realized-vol forecast at any expiry from 5 to 60 DTE. Most useful on single stocks and crypto names; on SPY the ratio
   didn't time entries (IV beat later realized vol on ~80–85% of days at every ratio).

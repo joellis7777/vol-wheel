@@ -82,6 +82,28 @@ def test_core_row_scale_out_cap_by_gain_from_low():
     assert r["gain_step"] == 4 and r["next_trim"] is None
 
 
+def test_scale_out_low_spans_three_years_on_a_seven_day_history():
+    """BTC-USD trades 7 days a week: 756 rows would be only ~2.1 years, so the window goes by date."""
+    idx = pd.date_range(end="2026-12-22", periods=5 * 365)
+    c = pd.Series(50_000.0, index=idx)
+    c.iloc[-1] = 60_000.0
+    c.loc["2024-06-22"] = 20_000.0                  # 2.5 years back: inside 3 years, outside 756 rows
+    c.loc["2023-06-22"] = 10_000.0                  # 3.5 years back: outside both
+    assert c.iloc[-756:].min() == 50_000
+    assert P.window_low(c, 756) == 20_000
+    ibit = _hist(np.full(300, 34.0), start="2025-11-01")
+    cfg = {"weight": 20, "alloc": [[0, 70], [80, 100]], "alloc_gain": [[0, 100], [100, 80], [250, 60]],
+           "history_symbol": "BTC-USD"}
+    r = P.core_row("IBIT", cfg, 85, ibit, c.to_frame("close"))
+    assert r["gain_pct"] == pytest.approx(200) and r["gain_step"] == 1
+    assert r["next_trim"]["price"] == pytest.approx(20_000 * 3.5 * 34 / 60_000, abs=0.01)
+
+
+def test_scale_out_low_counts_sessions_on_a_stock_history():
+    c = _hist(np.linspace(100, 200, 1000))["close"]     # rising: the low is the window's first row
+    assert P.window_low(c, 756) == pytest.approx(c.iloc[-756])
+
+
 def test_build_passes_profiles_through():
     h = _hist(np.linspace(100, 120, 300))
     rules = {"portfolio": {"budget_pct": 85, "core": {"QQQ": {"weight": 35, "alloc": ALLOC}},

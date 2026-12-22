@@ -38,6 +38,16 @@ def step_index(dd_pct: float, alloc: list) -> int:
     return sum(1 for lvl, _ in sorted(alloc)[1:] if dd_pct >= lvl)
 
 
+def window_low(close: pd.Series, sessions: int) -> float:
+    """Lowest close of the last `sessions` stock-market sessions. A 7-day history (BTC-USD) has ~365 rows a year,
+    not 252, so its window is counted by date: 756 rows of it would be ~2.1 years instead of the 3 the
+    scale-out caps were backtested on."""
+    if (close.index.dayofweek >= 5).any():
+        start = close.index[-1] - pd.Timedelta(days=sessions * 365.25 / TD)
+        return float(close[close.index > start].min())
+    return float(close.iloc[-sessions:].min())
+
+
 def core_row(sym: str, cfg: dict, budget_pct: float, hist: pd.DataFrame, ref: pd.DataFrame | None = None) -> dict:
     """One core sleeve. `hist` = the ETF's daily bars; `ref` = the longer history used for the drawdown."""
     close = hist["close"].dropna()
@@ -61,11 +71,10 @@ def core_row(sym: str, cfg: dict, budget_pct: float, hist: pd.DataFrame, ref: pd
         lvl = steps[idx - 1][0]
         prev = {"dd_pct": lvl, "target_pct": sorted(alloc)[idx - 1][1],
                 "price": round(high * (1 - lvl / 100) * conv, 2)}
-    # scale-out cap as the bull matures: gain from the lowest close of the last gain_lookback_days
+    # scale-out cap as the bull matures: gain from the lowest close of the last gain_lookback_days sessions
     gain, cap, gstep, gnext = None, None, 0, None
     if cfg.get("alloc_gain"):
-        lb = int(cfg.get("gain_lookback_days", 756))
-        low = float(rclose.iloc[-lb:].min())
+        low = window_low(rclose, int(cfg.get("gain_lookback_days", 756)))
         gain = (rprice / low - 1) * 100
         ga = sorted(cfg["alloc_gain"])
         cap = alloc_target(gain, ga)
