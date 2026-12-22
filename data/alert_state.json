@@ -459,7 +459,7 @@
      "strike": 25.0
     },
     "VALUE_CALL": {
-     "active": false,
+     "active": true,
      "date": "2026-12-21",
      "em": 6.1951,
      "expiry": "2027-01-22",
@@ -468,7 +468,7 @@
      "strike": 28.0
     },
     "VALUE_PUT": {
-     "active": false,
+     "active": true,
      "date": "2026-12-21",
      "em": 6.1951,
      "expiry": "2027-01-22",
@@ -755,13 +755,13 @@
    "action": "NO_SHORT",
    "alerts": {
     "LEVEL_CALL": {
-     "active": false,
-     "date": "2026-12-16",
-     "em": 25.9862,
-     "level": 147.6,
-     "price": 144.67,
+     "active": true,
+     "date": "2026-12-22",
+     "em": 21.751,
+     "level": 149.8,
+     "price": 148.195,
      "rung": 1,
-     "strike": 145.0
+     "strike": 149.0
     },
     "LEVEL_PUT": {
      "active": true,
