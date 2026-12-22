@@ -140,6 +140,8 @@ backtest changes the picture: edit it in the same change and add a line to its c
 - **Leanings under discussion (not decided):** defend a 2022-type bear with energy/commodities,
   the dollar and T-bills rather than TLT; deep-OTM LEAP calls (Soliel-style, e.g. MSTR 2028) as a
   small convexity sleeve; LEAP puts vs short puts vs defensive weights as bear preparation.
+- **Levered S&P view (2026-12-22):** sees ES/MES futures as a safer, more consistent way to get amplification than options on
+  high-beta names like MSTR; wants to explore a futures strategy. Tested (see open items); not decided.
 - **Wants a research "brain":** Soliel (Nithu Sezni) and Tom Sosnoff/tastylive videos plus this
   project's debate, ingested and testable. Handoff steps and prompt: `docs/HANDOFF.md`.
 
@@ -550,6 +552,54 @@ backtest changes the picture: edit it in the same change and add a line to its c
     11.0; MNQ trend 1.5/1.0 20.3 | 22.5 (+8.6), beat MES 1.0x in 100% of windows. A $100k account in whole MES
     contracts matched the fractional runs (13.8% vs 13.9%). So: leverage above 1x in an IRA buys return roughly in
     proportion to drawdown; the trend gate is the only version that improves the ratio, and only a little.
+  - Long-dated "portfolio-secured" puts at dips (Jordan 2026-12-17, after an InvestingWithBrandon video; research script
+    outside the repo). A fully invested index account sells ~2-year ATM puts on the same index while it is ≥ 10% below
+    its all-time high (our proxy for his "below the EPS growth line"; no index EPS history here), naked under Reg-T,
+    premium into shares, bought back at 75% of the credit or with 180 days left, 25% of equity per put, ≤ 50% in all.
+    2-year IV: a mean-reverting term structure on VXN/VIX x 0.9, calibrated to the real 2-year chains of 2026-12-17
+    (QQQ 25.3%, SPY 20.4%; 2-year skew 0.16–0.19 per ln K/S vs the model's 0.20). CAGR / max DD / Sharpe: QQQ 2007→
+    19.2% / −63.5% / 0.71 vs held 15.6% / −53.4% / 0.69; the same entries held as shares borrowed at T-bills (linear
+    twin) 18.7% / −59.3% / 0.71; the same average extra exposure (18%) all the time 17.7% / −60.2%. QQQ 1999→ 9.5% /
+    −93% (2000-02 −89%; forced buybacks Dec 2000, Mar 2001, Jun 2002 and Oct 2008) vs held 10.4% / −83% vs linear 12.1% / −90%. SPY 1993→ 11.8% / −66.6% vs
+    held 10.5% / −55.2% vs linear 11.7% / −60.5%. His live size (one ~21% put): QQQ 2007→ 17.2% / −61.8%, SPY 11.3% /
+    −62.9%. Start-every-January 5-year medians (QQQ 2000→ | SPY 1994→): held 15.5 | 11.8; puts 18.7 | 14.6 (worst DD
+    −94 | −73); linear 18.0 | 13.7 (−91 | −65); constant 17.4 | 13.0; selling whatever the drawdown 19.7 | 15.3. So it
+    is leverage: Sharpe unchanged (lower on QQQ 1999→, 0.38 vs 0.43), extra return roughly in step with extra drawdown.
+    Against plain leverage with the same timing the put form is a wash on full windows (0 to +0.5%/yr, −2.6 on QQQ 1999→;
+    5-year medians +0.7–0.9), and its exposure balloons as the market falls (max extra 60–110% of equity vs
+    30–40% linear): that is where 2000-02 and 2008 hurt. The "cheap" trigger adds ~0.6%/yr over constant leverage, and
+    selling regardless of it made as much. From 2007 robust to the IV model (theta ±15%: QQQ 18.9–19.3%), kappa and 7%
+    slippage (−0.3%/yr); up to ~1%/yr either way on the 1999→ / 1993→ runs, where the forced-buyback path shifts. Not possible in the Schwab IRA (no naked options); in taxable the put gains are short-term (XSP/SPX
+    would be 60/40). If dip leverage is ever wanted in taxable, MES/MNQ (60/40, linear, T-bill financing) is cleaner.
+  - Levered S&P (ES/MES) vs high-beta names (Jordan 2026-12-22; research script outside the repo; S&P total return 1988→,
+    monthly leverage reset, 0.4%/yr roll cost, forced cuts at modelled margin; simulated 2x 16.2% vs the real SSO fund 14.6% from
+    2006). At equal volatility: ES 1.61x 19.0% (Sharpe 0.70) vs the high-beta ETF SPHB 12.7% (0.51) from 2011; ES 1.5x vs COIN + T-bills
+    14.5% vs 2.6%; vs MSTR 27% + T-bills 17.6% / −36% vs 19.7% / −41% (2020-09→): a near tie; TSLA / NVDA won (hindsight).
+    Recovery from the 2000 peak: 1x 6.7 years, 1.5x 13.0, 2x 13.6, 3x 17.2, 4x wiped out in 2009. Contracts never resized, 5-year holds:
+    margin-called in 0% of start months at 1.5x, 17% at 2x, 30% at 3x. 1990→: 1x 10.4% / −56% (Sharpe 0.49), 1.5x 13.3% / −72% (0.49),
+    1.5x cut to 0.5x below a falling 200-day 14.3% / −49% (0.59), 20% vol target (HV20) capped at 2x and ≤ 0.5x below a falling
+    200-day 14.4% / −35% (0.62; 5-year windows median 14.3, worst 2.4, none negative; Sharpe 0.53–0.64 across settings; 2020 ~0%,
+    2022 −16%). After tax in taxable (60/40, marked yearly; top bracket): 1.5x 9.1%, managed 9.9% vs S&P held 10.5% unsold / 9.8% sold;
+    24% / 15% bracket 10.8%, 11.7% vs 10.7% / 10.3%: tax takes most of the benefit outside an IRA. Mix beats asset: at ES 1.5x's
+    volatility from 2004-11, S&P 13.3%, S&P 65 / gold 35 17.7%; 35/35/20/10 QQQ/GLD/BTC/XLE held fully
+    invested (not the live cycle rules) from 2015-10 27.4% / −31% vs ES 1.5x 19.1% / −49%.
+  - Core + managed S&P futures sleeve as one IRA account (Jordan 2026-12-22; research script outside the repo; live cycle rules with
+    aggressive caps, total return, reproduces the published 18.6% / −16.6% to 2026-10-09; sleeve = 20% vol target, cap 2x, ≤ 0.5x below
+    a falling 200-day; IRA margin at 125% from idle cash). The core averages only ~62% invested, so the fair rival is investing more of
+    its idle cash ("hotter core") at the same volatility. Steady core 2015-10→2026-12-22: alone 17.4% / −16.6% (Sharpe 1.38); + 15% sleeve
+    19.8% / −21.1% (1.31) vs hotter core x1.22 20.8% / −20.1% (1.38, never above ~100% invested, no futures needed); + 30% 22.1% / −25.5% vs
+    24.7% / −24.1%; the hotter core won all 6 five-year January starts. Balanced core: + 30% 27.8% vs 29.1%. No-bitcoin core 2007→: + 30%
+    13.1% / −34% vs 12.7% / −41%, 7 of 15 windows. With bitcoin cut to 15%/yr: steady a tie, balanced +1.8%/yr for the sleeve; with
+    gold also at 5%/yr +0.6 / +2.0. Sleeve's return beyond the core's own: t 0.3–1.3 (not distinguishable from zero). As the 15%
+    satellite slot (steady): managed futures 17.5% / −18.8%, S&P shares 17.1% / −18.6%, high-beta basket SPHB 17.6% / −20.8%, more core
+    17.4% / −16.6%. Both fell together in March 2020. Whole MES: rounding costs ~1%/yr near $125k at 30%, nothing from ~$250k. Not
+    adopted: it's insurance against bitcoin and gold disappointing, not an improvement.
+  - Bitcoin scale-out lookback (found and fixed 2026-12-22, `portfolio.window_low`): the dashboard took the last 756 rows of BTC-USD's
+    7-day history (~2.1 years); the backtester behind the chosen caps uses 756 trading days (3 years). Over 2017-11→ the old cap sat 13
+    pts too high on average and on the wrong step 60% of days (e.g. 49% vs 36% at the Oct 2025 top); counting the window by date is within
+    0.2 pts (0.6% of days on a different step). With the 2-year version the steady core reads 17.7% / −20.6% instead of 16.9% / −16.6%
+    (price only). On 2026-12-21: 3-year low $39,507 (2024-01-22) vs $43,018 before; IBIT's target unchanged at 91.8% of its sleeve (the
+    pyramid sets it), first scale-out at bitcoin ~$79k (IBIT ~$42.5) instead of ~$86k (~$46.3). ETF rows unchanged.
   - Jordan's "Honeycomb v2" research (Perplexity, June 2026, after Porter Stansberry; 17 names,
     reported 17.0% CAGR / −18% max DD 2010–2026): names were picked partly on 2022 returns and
     2021–26 correlations (hindsight), TPL alone is +682 of +1,084 points, monthly data understates
@@ -720,7 +770,9 @@ NTFY_TOPIC=... python -m vol_wheel.alerts --test           # test notification
   History via `data.fetch_history` (crypto pairs like BTC-USD go straight to Yahoo). Failures become notes.
 - Core row: drawdown from the all-time high (on `history_symbol` when set: IBIT uses BTC-USD), target %
   of the sleeve from `alloc`, step index, next add step (price converted back to the ETF), trim level,
-  trend state (information only: `trend_exit: false`), sleeve and account %.
+  trend state (information only: `trend_exit: false`), sleeve and account %. The scale-out cap's 3-year low
+  (`gain_lookback_days`, 756 sessions) is counted in rows for stocks and by date for 7-day histories
+  (`window_low`).
 - Picks: trend state, RS score (mean of 6/12-month return ratio vs `rs_benchmark`), rank, status ENTRY_OK
   (state 1 + top `rs_top_frac`) / WAIT / EXIT_IF_HELD (state 0 or `trailing_stop_pct` below the 1-year high).
 - Alerts (`alerts.evaluate_portfolio`, state in `alert_state.json.portfolio`): first sighting recorded
