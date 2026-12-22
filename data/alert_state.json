@@ -459,7 +459,7 @@
      "strike": 25.0
     },
     "VALUE_CALL": {
-     "active": true,
+     "active": false,
      "date": "2026-12-21",
      "em": 6.1951,
      "expiry": "2027-01-22",
@@ -468,7 +468,7 @@
      "strike": 28.0
     },
     "VALUE_PUT": {
-     "active": true,
+     "active": false,
      "date": "2026-12-21",
      "em": 6.1951,
      "expiry": "2027-01-22",
@@ -670,7 +670,7 @@
    "seen": "2026-10-09"
   },
   "SLV": {
-   "action": "WATCH",
+   "action": "NEUTRAL",
    "alerts": {
     "SELL_PUT": {
      "active": false,
