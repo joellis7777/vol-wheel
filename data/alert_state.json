@@ -377,7 +377,7 @@
      "strike": 96.385
     },
     "LEVEL_CALL": {
-     "active": true,
+     "active": false,
      "date": "2026-12-21",
      "em": 16.0707,
      "level": 75.87,
