@@ -1,7 +1,7 @@
 {
  "AMZN": {
-  "fetched": "2026-12-21",
-  "implied_move": 0.05380891501078579,
+  "fetched": "2026-12-22",
+  "implied_move": 0.05686148727458922,
   "last": {
    "date": "2026-10-29",
    "estimated": true,
@@ -17,7 +17,7 @@
   }
  },
  "ASST": {
-  "fetched": "2026-12-21",
+  "fetched": "2026-12-22",
   "last": {
    "date": "2026-11-09",
    "estimated": true,
@@ -33,8 +33,8 @@
   }
  },
  "BMNR": {
-  "fetched": "2026-12-21",
-  "implied_move": 0.14790631191304224,
+  "fetched": "2026-12-22",
+  "implied_move": 0.0759236786931543,
   "next": {
    "date": "2027-01-12",
    "estimated": true,
@@ -43,7 +43,7 @@
   }
  },
  "CEG": {
-  "fetched": "2026-12-21",
+  "fetched": "2026-12-22",
   "last": {
    "date": "2026-11-09",
    "estimated": true,
@@ -59,7 +59,7 @@
   }
  },
  "FNV": {
-  "fetched": "2026-12-21",
+  "fetched": "2026-12-22",
   "last": {
    "date": "2026-11-11",
    "estimated": true,
@@ -75,8 +75,8 @@
   }
  },
  "GOOG": {
-  "fetched": "2026-12-21",
-  "implied_move": 0.03572270898710901,
+  "fetched": "2026-12-22",
+  "implied_move": 0.06115269143917068,
   "last": {
    "date": "2026-10-28",
    "estimated": true,
@@ -92,8 +92,8 @@
   }
  },
  "HOOD": {
-  "fetched": "2026-12-21",
-  "implied_move": 0.055153796710518205,
+  "fetched": "2026-12-22",
+  "implied_move": 0.0521592194340251,
   "last": {
    "date": "2026-10-27",
    "estimated": true,
@@ -109,7 +109,7 @@
   }
  },
  "MRVL": {
-  "fetched": "2026-12-21",
+  "fetched": "2026-12-22",
   "last": {
    "date": "2026-12-01",
    "estimated": true,
@@ -125,7 +125,7 @@
   }
  },
  "MSTR": {
-  "fetched": "2026-12-21",
+  "fetched": "2026-12-22",
   "implied_move": 0.036743712270119265,
   "last": {
    "date": "2026-10-29",
@@ -142,7 +142,7 @@
   }
  },
  "NVDA": {
-  "fetched": "2026-12-21",
+  "fetched": "2026-12-22",
   "last": {
    "date": "2026-11-17",
    "estimated": true,
@@ -168,7 +168,7 @@
   }
  },
  "SOFI": {
-  "fetched": "2026-12-21",
+  "fetched": "2026-12-22",
   "implied_move": 0.07083028971627549,
   "last": {
    "date": "2026-10-27",
@@ -185,8 +185,8 @@
   }
  },
  "SPCX": {
-  "fetched": "2026-12-21",
-  "implied_move": 0.04152890253301704,
+  "fetched": "2026-12-22",
+  "implied_move": 0.05273075753639429,
   "next": {
    "date": "2027-02-09",
    "estimated": true,
@@ -195,8 +195,8 @@
   }
  },
  "TSLA": {
-  "fetched": "2026-12-21",
-  "implied_move": 0.11888495061355525,
+  "fetched": "2026-12-22",
+  "implied_move": 0.1722640137477509,
   "last": {
    "date": "2026-10-21",
    "estimated": true,
