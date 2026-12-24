@@ -34,7 +34,7 @@
  },
  "BMNR": {
   "fetched": "2026-12-24",
-  "implied_move": 0.11765087494674187,
+  "implied_move": 0.11167014495366555,
   "next": {
    "date": "2027-01-12",
    "estimated": true,
@@ -76,7 +76,7 @@
  },
  "GOOG": {
   "fetched": "2026-12-24",
-  "implied_move": 0.04097716508275306,
+  "implied_move": 0.042065678099522,
   "last": {
    "date": "2026-10-28",
    "estimated": true,
@@ -126,7 +126,7 @@
  },
  "MSTR": {
   "fetched": "2026-12-24",
-  "implied_move": 0.2724489857983041,
+  "implied_move": 0.2734869629509051,
   "last": {
    "date": "2026-10-29",
    "estimated": true,
