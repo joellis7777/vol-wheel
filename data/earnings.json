@@ -1,7 +1,7 @@
 {
  "AMZN": {
   "fetched": "2026-12-28",
-  "implied_move": 0.04681762143791262,
+  "implied_move": 0.04652054530021487,
   "last": {
    "date": "2026-10-29",
    "estimated": true,
@@ -34,7 +34,7 @@
  },
  "BMNR": {
   "fetched": "2026-12-28",
-  "implied_move": 0.10019599799242816,
+  "implied_move": 0.07322526732591077,
   "next": {
    "date": "2027-01-12",
    "estimated": true,
@@ -76,7 +76,7 @@
  },
  "GOOG": {
   "fetched": "2026-12-28",
-  "implied_move": 0.038587359093366476,
+  "implied_move": 0.04285477245890926,
   "last": {
    "date": "2026-10-28",
    "estimated": true,
@@ -93,7 +93,7 @@
  },
  "HOOD": {
   "fetched": "2026-12-28",
-  "implied_move": 0.063470668709634,
+  "implied_move": 0.08108429774471422,
   "last": {
    "date": "2026-10-27",
    "estimated": true,
@@ -186,7 +186,7 @@
  },
  "SPCX": {
   "fetched": "2026-12-28",
-  "implied_move": 0.06322017360801398,
+  "implied_move": 0.06819654098665136,
   "next": {
    "date": "2027-02-09",
    "estimated": true,
