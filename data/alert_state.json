@@ -385,7 +385,7 @@
      "strike": 96.385
     },
     "LEVEL_CALL": {
-     "active": true,
+     "active": false,
      "date": "2026-12-28",
      "em": 15.4368,
      "level": 75.87,
@@ -772,7 +772,7 @@
      "strike": 149.0
     },
     "LEVEL_PUT": {
-     "active": true,
+     "active": false,
      "date": "2026-12-28",
      "em": 22.9198,
      "level": 140.66,
