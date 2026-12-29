@@ -1,7 +1,7 @@
 {
  "AMZN": {
   "fetched": "2026-12-29",
-  "implied_move": 0.04936951113933557,
+  "implied_move": 0.040326717360484446,
   "last": {
    "date": "2026-10-29",
    "estimated": true,
@@ -76,7 +76,7 @@
  },
  "GOOG": {
   "fetched": "2026-12-29",
-  "implied_move": 0.06395183813451166,
+  "implied_move": 0.07245787093660264,
   "last": {
    "date": "2026-10-28",
    "estimated": true,
@@ -93,7 +93,7 @@
  },
  "HOOD": {
   "fetched": "2026-12-29",
-  "implied_move": 0.07957153337519061,
+  "implied_move": 0.057820614692045344,
   "last": {
    "date": "2026-10-27",
    "estimated": true,
@@ -126,7 +126,7 @@
  },
  "MSTR": {
   "fetched": "2026-12-29",
-  "implied_move": 0.06903877413916067,
+  "implied_move": 0.06914707315589977,
   "last": {
    "date": "2026-10-29",
    "estimated": true,
@@ -169,7 +169,7 @@
  },
  "SOFI": {
   "fetched": "2026-12-29",
-  "implied_move": 0.03350358511061513,
+  "implied_move": 0.06080447329434475,
   "last": {
    "date": "2026-10-27",
    "estimated": true,
@@ -186,7 +186,7 @@
  },
  "SPCX": {
   "fetched": "2026-12-29",
-  "implied_move": 0.059727992041153685,
+  "implied_move": 0.03811563516243207,
   "next": {
    "date": "2027-02-09",
    "estimated": true,
@@ -196,7 +196,7 @@
  },
  "TSLA": {
   "fetched": "2026-12-29",
-  "implied_move": 0.06161890781563211,
+  "implied_move": 0.01997035910196585,
   "last": {
    "date": "2026-10-21",
    "estimated": true,
