@@ -789,7 +789,7 @@
      "strike": 100.0
     },
     "VALUE_CALL": {
-     "active": true,
+     "active": false,
      "date": "2026-12-28",
      "em": 23.0557,
      "expiry": "2027-01-15",
@@ -798,7 +798,7 @@
      "strike": 162.5
     },
     "VALUE_PUT": {
-     "active": true,
+     "active": false,
      "date": "2026-12-28",
      "em": 23.0557,
      "expiry": "2027-01-29",
@@ -832,7 +832,7 @@
    "seen": "2026-12-30"
   },
   "TSLA": {
-   "action": "NEUTRAL",
+   "action": "WATCH",
    "alerts": {
     "EARNINGS_PLAY": {
      "active": false,
@@ -852,7 +852,7 @@
      "strike": 395.0
     },
     "LEVEL_PUT": {
-     "active": true,
+     "active": false,
      "date": "2026-12-30",
      "em": 63.456,
      "level": 349.33,
