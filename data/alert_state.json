@@ -520,7 +520,7 @@
    "seen": "2026-12-30"
   },
   "MSTR": {
-   "action": "NEUTRAL",
+   "action": "WATCH",
    "alerts": {
     "EARNINGS_PLAY": {
      "active": false,
@@ -763,11 +763,11 @@
    "action": "NO_SHORT",
    "alerts": {
     "LEVEL_CALL": {
-     "active": false,
-     "date": "2026-12-22",
-     "em": 21.751,
+     "active": true,
+     "date": "2026-12-30",
+     "em": 24.293,
      "level": 149.8,
-     "price": 148.195,
+     "price": 148.67,
      "rung": 1,
      "strike": 149.0
     },
@@ -885,7 +885,7 @@
      "strike": 315.0
     },
     "VALUE_CALL": {
-     "active": true,
+     "active": false,
      "date": "2026-12-29",
      "em": 61.0577,
      "expiry": "2027-01-15",
@@ -894,7 +894,7 @@
      "strike": 400.0
     },
     "VALUE_PUT": {
-     "active": true,
+     "active": false,
      "date": "2026-12-29",
      "em": 61.0577,
      "expiry": "2027-01-15",
