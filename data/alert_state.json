@@ -832,7 +832,7 @@
    "seen": "2026-12-31"
   },
   "TSLA": {
-   "action": "WATCH",
+   "action": "NEUTRAL",
    "alerts": {
     "EARNINGS_PLAY": {
      "active": false,
@@ -885,7 +885,7 @@
      "strike": 315.0
     },
     "VALUE_CALL": {
-     "active": true,
+     "active": false,
      "date": "2026-12-29",
      "em": 61.0577,
      "expiry": "2027-01-15",
@@ -894,7 +894,7 @@
      "strike": 400.0
     },
     "VALUE_PUT": {
-     "active": true,
+     "active": false,
      "date": "2026-12-29",
      "em": 61.0577,
      "expiry": "2027-01-15",
