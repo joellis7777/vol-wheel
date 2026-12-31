@@ -147,7 +147,7 @@
      "strike": 245.0
     },
     "VALUE_CALL": {
-     "active": true,
+     "active": false,
      "date": "2026-12-30",
      "em": 28.458,
      "expiry": "2027-01-29",
