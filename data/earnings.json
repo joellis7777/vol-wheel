@@ -1,7 +1,7 @@
 {
  "AMZN": {
   "fetched": "2026-12-31",
-  "implied_move": 0.062894082336536,
+  "implied_move": 0.03547247945146275,
   "last": {
    "date": "2026-10-29",
    "estimated": true,
@@ -34,7 +34,7 @@
  },
  "BMNR": {
   "fetched": "2026-12-31",
-  "implied_move": 0.15212147105831947,
+  "implied_move": 0.14097093227879923,
   "next": {
    "date": "2027-01-12",
    "estimated": true,
@@ -76,7 +76,7 @@
  },
  "GOOG": {
   "fetched": "2026-12-31",
-  "implied_move": 0.010066073689892615,
+  "implied_move": 0.02357171976336781,
   "last": {
    "date": "2026-10-28",
    "estimated": true,
@@ -196,7 +196,7 @@
  },
  "TSLA": {
   "fetched": "2026-12-31",
-  "implied_move": 0.10025250500747566,
+  "implied_move": 0.10190168768491172,
   "last": {
    "date": "2026-10-21",
    "estimated": true,

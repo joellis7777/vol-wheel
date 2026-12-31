@@ -147,7 +147,7 @@
      "strike": 245.0
     },
     "VALUE_CALL": {
-     "active": true,
+     "active": false,
      "date": "2026-12-30",
      "em": 28.458,
      "expiry": "2027-01-29",
@@ -156,7 +156,7 @@
      "strike": 285.0
     },
     "VALUE_PUT": {
-     "active": true,
+     "active": false,
      "date": "2026-12-30",
      "em": 28.458,
      "expiry": "2027-01-29",
@@ -763,7 +763,7 @@
    "action": "NO_SHORT",
    "alerts": {
     "LEVEL_CALL": {
-     "active": false,
+     "active": true,
      "date": "2026-12-30",
      "em": 24.293,
      "level": 149.8,
@@ -832,7 +832,7 @@
    "seen": "2026-12-31"
   },
   "TSLA": {
-   "action": "NEUTRAL",
+   "action": "WATCH",
    "alerts": {
     "EARNINGS_PLAY": {
      "active": false,
@@ -885,7 +885,7 @@
      "strike": 315.0
     },
     "VALUE_CALL": {
-     "active": false,
+     "active": true,
      "date": "2026-12-29",
      "em": 61.0577,
      "expiry": "2027-01-15",
@@ -894,7 +894,7 @@
      "strike": 400.0
     },
     "VALUE_PUT": {
-     "active": false,
+     "active": true,
      "date": "2026-12-29",
      "em": 61.0577,
      "expiry": "2027-01-15",
