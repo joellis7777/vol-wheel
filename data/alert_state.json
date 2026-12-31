@@ -500,13 +500,13 @@
      "strike": 252.5
     },
     "LEVEL_PUT": {
-     "active": false,
-     "date": "2026-12-17",
-     "em": 42.6656,
-     "level": 162.9,
-     "price": 169.055,
+     "active": true,
+     "date": "2026-12-31",
+     "em": 36.1745,
+     "level": 132.54,
+     "price": 153.81,
      "rung": 1,
-     "strike": 165.0
+     "strike": 135.0
     },
     "SELL_PUT": {
      "active": false,
@@ -832,7 +832,7 @@
    "seen": "2026-12-31"
   },
   "TSLA": {
-   "action": "WATCH",
+   "action": "NEUTRAL",
    "alerts": {
     "EARNINGS_PLAY": {
      "active": false,
@@ -885,7 +885,7 @@
      "strike": 315.0
     },
     "VALUE_CALL": {
-     "active": true,
+     "active": false,
      "date": "2026-12-29",
      "em": 61.0577,
      "expiry": "2027-01-15",
@@ -894,7 +894,7 @@
      "strike": 400.0
     },
     "VALUE_PUT": {
-     "active": true,
+     "active": false,
      "date": "2026-12-29",
      "em": 61.0577,
      "expiry": "2027-01-15",
