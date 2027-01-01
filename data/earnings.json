@@ -76,7 +76,7 @@
  },
  "GOOG": {
   "fetched": "2027-01-01",
-  "implied_move": 0.06367439271537069,
+  "implied_move": 0.03938196513738514,
   "last": {
    "date": "2026-10-28",
    "estimated": true,
@@ -186,7 +186,7 @@
  },
  "SPCX": {
   "fetched": "2027-01-01",
-  "implied_move": 0.1737911810438335,
+  "implied_move": 0.17003220617573084,
   "next": {
    "date": "2027-02-09",
    "estimated": true,
